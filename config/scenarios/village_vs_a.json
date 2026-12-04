@@ -1,0 +1,64 @@
+{
+  "kind": "village",
+  "name": "vs_a",
+  "description": "Idle lab, two builders free soon, war tomorrow: lab first, hero held, buildings queued (UC-V1, UC-V2)",
+  "input": {
+    "builders": [
+      {
+        "name": "B1",
+        "minutes_remaining": 180
+      },
+      {
+        "name": "B2",
+        "minutes_remaining": 180
+      }
+    ],
+    "heroes": [
+      {
+        "name": "King"
+      }
+    ],
+    "war_start_in_minutes": 1440,
+    "war_end_in_minutes": 2880,
+    "candidates": [
+      {
+        "id": "king1",
+        "name": "King upgrade",
+        "category": "hero",
+        "hero": "King",
+        "duration_minutes": 4320,
+        "cost": 100,
+        "resource": "dark"
+      },
+      {
+        "id": "cannon",
+        "name": "Cannon",
+        "category": "defense",
+        "duration_minutes": 600,
+        "cost": 50,
+        "resource": "gold"
+      },
+      {
+        "id": "mine",
+        "name": "Gold mine",
+        "category": "economy",
+        "duration_minutes": 300,
+        "cost": 50,
+        "resource": "elixir"
+      },
+      {
+        "id": "research",
+        "name": "Research",
+        "category": "lab",
+        "duration_minutes": 900,
+        "cost": 50,
+        "resource": "elixir"
+      }
+    ],
+    "resources": {
+      "gold": 100000,
+      "elixir": 100000,
+      "dark": 100000
+    }
+  }
+}

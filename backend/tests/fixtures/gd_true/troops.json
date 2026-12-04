@@ -1,0 +1,2 @@
+{"version": "fixture-1", "verified": true, "note": "made-up test values",
+ "troops": {"alpha": {"space": 1, "min_th": 1}, "bravo": {"space": 5, "min_th": 3}, "charlie": {"space": 10, "min_th": 9}}}

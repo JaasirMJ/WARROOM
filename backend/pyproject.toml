@@ -1,0 +1,24 @@
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["data", "models"]
+
+[tool.ruff.lint]
+# Only rules verified locally before commit: pyflakes (unused/undefined names), syntax errors, line length.
+select = ["F", "E9", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/schemas/__init__.py" = ["F401", "F403"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+files = ["app"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/main.py"]
+
+[tool.coverage.report]
+show_missing = false
+skip_covered = true

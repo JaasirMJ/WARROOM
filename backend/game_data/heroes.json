@@ -1,0 +1,6 @@
+{"version": "template-0", "verified": false, "note": "TEMPLATE ONLY: values must be verified by the team against an official in-game source before the demo. Set verified=true only after checking.",
+ "heroes": {
+  "barbarian_king": {"min_th": 7},
+  "archer_queen": {"min_th": 8},
+  "grand_warden": {"min_th": 11}
+ }}

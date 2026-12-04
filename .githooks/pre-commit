@@ -1,0 +1,2 @@
+#!/bin/sh
+python3 scripts/check_secrets.py || python scripts/check_secrets.py

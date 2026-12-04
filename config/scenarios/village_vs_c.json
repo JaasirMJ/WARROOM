@@ -1,0 +1,50 @@
+{
+  "kind": "village",
+  "name": "vs_c",
+  "description": "Not enough resources: every item skipped with its exact shortfall (UC-V4)",
+  "input": {
+    "builders": [
+      {
+        "name": "B1",
+        "minutes_remaining": 600
+      },
+      {
+        "name": "B2",
+        "minutes_remaining": 600
+      }
+    ],
+    "lab": {
+      "minutes_remaining": 600
+    },
+    "candidates": [
+      {
+        "id": "cannon",
+        "name": "Cannon",
+        "category": "defense",
+        "duration_minutes": 600,
+        "cost": 500,
+        "resource": "gold"
+      },
+      {
+        "id": "mine",
+        "name": "Mine",
+        "category": "economy",
+        "duration_minutes": 300,
+        "cost": 400,
+        "resource": "elixir"
+      },
+      {
+        "id": "research",
+        "name": "Research",
+        "category": "lab",
+        "duration_minutes": 900,
+        "cost": 300,
+        "resource": "elixir"
+      }
+    ],
+    "resources": {
+      "gold": 100,
+      "elixir": 50
+    }
+  }
+}

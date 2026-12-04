@@ -1,0 +1,2 @@
+{"version": "fixture-1", "verified": false, "note": "made-up test values",
+ "heroes": {"King": {"min_th": 1}, "Queen": {"min_th": 2}, "Warden": {"min_th": 10}}}

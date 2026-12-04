@@ -1,0 +1,7 @@
+{"version": "template-0", "verified": false, "note": "TEMPLATE ONLY: values must be verified by the team against an official in-game source before the demo. Set verified=true only after checking.",
+ "spells": {
+  "lightning": {"space": 1, "min_th": 5},
+  "heal": {"space": 2, "min_th": 6},
+  "rage": {"space": 2, "min_th": 7},
+  "freeze": {"space": 1, "min_th": 9}
+ }}

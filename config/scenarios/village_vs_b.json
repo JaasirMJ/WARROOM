@@ -1,0 +1,41 @@
+{
+  "kind": "village",
+  "name": "vs_b",
+  "description": "Rule 'hold Queen for war': Queen upgrade blocked by the rule (UC-V3)",
+  "input": {
+    "builders": [
+      {
+        "name": "B1"
+      }
+    ],
+    "heroes": [
+      {
+        "name": "Queen"
+      }
+    ],
+    "war_start_in_minutes": 2880,
+    "war_end_in_minutes": 5760,
+    "candidates": [
+      {
+        "id": "queen1",
+        "name": "Queen upgrade",
+        "category": "hero",
+        "hero": "Queen",
+        "duration_minutes": 3600,
+        "cost": 10,
+        "resource": "dark"
+      }
+    ],
+    "resources": {
+      "dark": 1000
+    },
+    "rules": [
+      {
+        "id": "hold_queen",
+        "kind": "hold_hero_for_war",
+        "hero": "Queen",
+        "value": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "backend: run", "type": "shell",
+      "command": "${command:python.interpreterPath} -m uvicorn app.main:app --reload --port 8000",
+      "options": { "cwd": "${workspaceFolder}/backend" }, "isBackground": true, "problemMatcher": [] },
+    { "label": "backend: test", "type": "shell",
+      "command": "${command:python.interpreterPath} -m pytest -q",
+      "options": { "cwd": "${workspaceFolder}/backend", "env": { "LLM_PROVIDER": "mock" } },
+      "group": "test", "problemMatcher": [] },
+    { "label": "frontend: dev", "type": "shell", "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" }, "isBackground": true, "problemMatcher": [] },
+    { "label": "frontend: test", "type": "shell", "command": "npm test",
+      "options": { "cwd": "${workspaceFolder}/frontend" }, "problemMatcher": [] },
+    { "label": "frontend: build", "type": "shell", "command": "npm run build",
+      "options": { "cwd": "${workspaceFolder}/frontend" }, "problemMatcher": [] },
+    { "label": "check: secrets", "type": "shell",
+      "command": "${command:python.interpreterPath} scripts/check_secrets.py",
+      "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": [] },
+    { "label": "dev: all", "dependsOn": ["backend: run", "frontend: dev"],
+      "dependsOrder": "parallel", "problemMatcher": [] }
+  ]
+}

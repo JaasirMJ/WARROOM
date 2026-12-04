@@ -1,0 +1,2 @@
+{"version": "fixture-1", "verified": false, "note": "made-up test values",
+ "spells": {"zap": {"space": 1, "min_th": 1}, "boost": {"space": 2, "min_th": 5}}}

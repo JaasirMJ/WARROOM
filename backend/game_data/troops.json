@@ -1,0 +1,12 @@
+{"version": "template-0", "verified": false, "note": "TEMPLATE ONLY: values must be verified by the team against an official in-game source before the demo. Set verified=true only after checking.",
+ "troops": {
+  "barbarian": {"space": 1, "min_th": 1},
+  "archer": {"space": 1, "min_th": 1},
+  "giant": {"space": 5, "min_th": 1},
+  "wall_breaker": {"space": 2, "min_th": 2},
+  "balloon": {"space": 5, "min_th": 4},
+  "wizard": {"space": 4, "min_th": 5},
+  "healer": {"space": 14, "min_th": 6},
+  "dragon": {"space": 20, "min_th": 7},
+  "hog_rider": {"space": 5, "min_th": 7}
+ }}

@@ -1,0 +1,54 @@
+{
+  "version": "constants-template-0",
+  "verified": false,
+  "note": "TEMPLATE: every number here changes with game patches (WARROOM_RULES [CONFIG]). The team must verify each value in-game or from an official source before trusting it, then set verified=true.",
+  "grid": { "size": 44, "border_strip_tiles": 1, "no_deploy_border_tiles": 1 },
+  "battle": {
+    "timer_seconds": 180, "scouting_seconds": 30, "max_heroes": 4, "max_siege_machines": 1,
+    "max_equipment_per_hero": 2, "max_critique_rounds": 3,
+    "modes": ["farming", "ranked", "legend", "war", "cwl", "friendly", "builder_base", "capital_raid"],
+    "attack_styles": ["ground", "air", "hybrid", "other"]
+  },
+  "footprints": {
+    "town_hall": [4, 4], "clan_castle": [3, 3], "inferno_tower": [2, 2], "scattershot": [3, 3],
+    "air_defense": [3, 3], "eagle_artillery": [4, 4], "x_bow": [3, 3], "wizard_tower": [3, 3], "air_sweeper": [2, 2]
+  },
+  "defense_profiles": {
+    "inferno_tower": { "targets": "both", "range_max": 9, "range_min": 0, "damage_mode": "single|multi", "notes": "single-target melts tanks; multi-target melts swarms" },
+    "scattershot": { "targets": "both", "range_max": 10, "range_min": 3, "damage_mode": "splash", "notes": "dead zone inside range_min" },
+    "air_defense": { "targets": "air", "range_max": 10, "range_min": 0, "damage_mode": "single", "notes": "air only" },
+    "eagle_artillery": { "targets": "ground", "range_max": 50, "range_min": 7, "damage_mode": "splash", "notes": "activates after enough housing space is deployed; dead zone inside range_min" },
+    "x_bow": { "targets": "both", "range_max": 11, "range_min": 0, "damage_mode": "single", "notes": "ground-only mode has longer range" },
+    "wizard_tower": { "targets": "both", "range_max": 7, "range_min": 0, "damage_mode": "splash", "notes": "" },
+    "air_sweeper": { "targets": "air", "range_max": 15, "range_min": 1, "damage_mode": "push", "notes": "cone, pushes air units back" },
+    "town_hall": { "targets": "both", "range_max": 7, "range_min": 0, "damage_mode": "single", "notes": "high-level TH weapons attack" },
+    "clan_castle": { "targets": "both", "range_max": 12, "range_min": 0, "damage_mode": "trigger", "notes": "defending CC troops trigger inside this radius" }
+  },
+  "troop_targets": {
+    "defenses": ["giant", "balloon", "golem", "hog_rider", "lava_hound"],
+    "resources": ["goblin"],
+    "walls": ["wall_breaker"],
+    "nearest": ["barbarian", "archer", "pekka", "dragon", "wizard"]
+  },
+  "air_units": ["balloon", "dragon", "minion", "lava_hound", "healer", "baby_dragon", "electro_dragon", "dragon_rider"],
+  "siege_machines": ["wall_wrecker", "battle_blimp", "stone_slammer", "siege_barracks", "log_launcher", "flame_flinger", "battle_drill"],
+  "spell_radius_tiles": { "lightning": 2, "heal": 5, "rage": 5, "freeze": 3.5, "jump": 4, "default": 4 },
+  "stars": { "first_star_destruction_pct": 50, "th_star": true, "full_destruction_pct": 100 },
+  "loot": {
+    "verified_note": "Fill per defender Town Hall from an official source; estimator refuses to run while empty.",
+    "storage_pct": {}, "storage_cap": {}, "dark_storage_pct": {}, "dark_storage_cap": {},
+    "collector_pct": 50, "attacking_down_multiplier": {}, "loot_cart_return_pct": 10
+  },
+  "shields": { "magic_shield_loot_pct": 30, "magic_shield_hours": 8, "revenge_hours": 12 },
+  "ranked_battle_modifiers": {},
+  "max_levels_by_th": {},
+  "building_limits_by_th": {},
+  "magic_items": {
+    "book_of_building": ["defense", "economy", "other", "hero"],
+    "book_of_heroes": ["hero"],
+    "book_of_fighting": ["lab"],
+    "book_of_spells": ["lab"],
+    "book_of_everything": ["lab", "hero", "defense", "economy", "other", "pet"]
+  },
+  "layout": { "th_exposed_max_edge_distance": 8, "outside_ring_tiles": 6, "coverage_min_pct": 80 }
+}

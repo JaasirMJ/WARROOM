@@ -1,0 +1,13 @@
+# Bounded ranges (major version pinned). After the first successful install, write an exact lock with:
+#   pip freeze > requirements.lock     and install from it for reproducible builds.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1
+pydantic>=2.7,<3
+python-multipart>=0.0.18,<0.1
+python-dotenv>=1.0,<2
+pillow>=11.0,<14
+anthropic>=0.40,<1
+pytest>=8.3,<10
+httpx>=0.27,<1
+opencv-python-headless>=4.10,<6   # video scout (DECISIONS D-16)
+numpy>=2.0,<3

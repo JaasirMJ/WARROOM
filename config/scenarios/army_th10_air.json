@@ -1,0 +1,26 @@
+{
+  "kind": "army",
+  "name": "th10_air",
+  "description": "TH10 air army used by the demo cache and the scenario runner",
+  "input": {
+    "town_hall": 10,
+    "troops": {
+      "dragon": 8,
+      "balloon": 4
+    },
+    "spells": {
+      "rage": 2,
+      "freeze": 1
+    },
+    "heroes_available": [
+      "barbarian_king",
+      "archer_queen"
+    ],
+    "army_capacity": 200,
+    "spell_capacity": 5,
+    "cc_troops": {},
+    "cc_spells": {},
+    "cc_troop_capacity": 0,
+    "cc_spell_capacity": 0
+  }
+}

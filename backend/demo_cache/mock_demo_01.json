@@ -1,0 +1,711 @@
+{
+  "base_map": {
+    "image_ok": true,
+    "detections": [
+      {
+        "id": "town_hall_1",
+        "type": "town_hall",
+        "x": 0.5,
+        "y": 0.45,
+        "level": null,
+        "confidence": 0.9,
+        "status": "estimated",
+        "source": "simulated"
+      },
+      {
+        "id": "clan_castle_1",
+        "type": "clan_castle",
+        "x": 0.46,
+        "y": 0.38,
+        "level": null,
+        "confidence": 0.4,
+        "status": "unknown",
+        "source": "simulated"
+      },
+      {
+        "id": "inferno_tower_1",
+        "type": "inferno_tower",
+        "x": 0.4,
+        "y": 0.5,
+        "level": null,
+        "confidence": 0.8,
+        "status": "estimated",
+        "source": "simulated"
+      },
+      {
+        "id": "inferno_tower_2",
+        "type": "inferno_tower",
+        "x": 0.6,
+        "y": 0.5,
+        "level": null,
+        "confidence": 0.78,
+        "status": "estimated",
+        "source": "simulated"
+      },
+      {
+        "id": "scattershot_1",
+        "type": "scattershot",
+        "x": 0.55,
+        "y": 0.3,
+        "level": null,
+        "confidence": 0.7,
+        "status": "estimated",
+        "source": "simulated"
+      },
+      {
+        "id": "air_defense_1",
+        "type": "air_defense",
+        "x": 0.35,
+        "y": 0.35,
+        "level": null,
+        "confidence": 0.75,
+        "status": "estimated",
+        "source": "simulated"
+      },
+      {
+        "id": "eagle_artillery_1",
+        "type": "eagle_artillery",
+        "x": 0.5,
+        "y": 0.6,
+        "level": null,
+        "confidence": 0.72,
+        "status": "estimated",
+        "source": "simulated"
+      }
+    ],
+    "missing_info": [],
+    "assumptions": [
+      "Simulated scout output (mock provider); not read from the image"
+    ],
+    "scout_mode": "mock"
+  },
+  "army": {
+    "town_hall": 10,
+    "troops": {
+      "dragon": 8,
+      "balloon": 4
+    },
+    "spells": {
+      "rage": 2,
+      "freeze": 1
+    },
+    "heroes_available": [
+      "barbarian_king",
+      "archer_queen"
+    ],
+    "army_capacity": 200,
+    "spell_capacity": 5,
+    "cc_troops": {},
+    "cc_spells": {},
+    "cc_troop_capacity": 0,
+    "cc_spell_capacity": 0
+  },
+  "report": {
+    "status": "approved",
+    "plan": {
+      "summary": "Revised simulated plan: enter from the south edge and clear threats in order.",
+      "entry": {
+        "point": {
+          "x": 0.5,
+          "y": 0.95
+        },
+        "label": "South edge (simulated)"
+      },
+      "funnel": "Funnel toward the core from the south (simulated)",
+      "funnel_points": [
+        {
+          "x": 0.4,
+          "y": 0.85
+        },
+        {
+          "x": 0.6,
+          "y": 0.85
+        }
+      ],
+      "priority_targets": [
+        "inferno_tower_1",
+        "inferno_tower_2",
+        "scattershot_1",
+        "air_defense_1",
+        "eagle_artillery_1"
+      ],
+      "threat_responses": [
+        {
+          "detection_id": "inferno_tower_1",
+          "response": "Commit a dedicated group to take out inferno tower early",
+          "deployment_orders": [
+            1
+          ],
+          "explanation": "Simulated response"
+        },
+        {
+          "detection_id": "inferno_tower_2",
+          "response": "Commit a dedicated group to take out inferno tower early",
+          "deployment_orders": [
+            2
+          ],
+          "explanation": "Simulated response"
+        },
+        {
+          "detection_id": "scattershot_1",
+          "response": "Commit a dedicated group to take out scattershot early",
+          "deployment_orders": [
+            3
+          ],
+          "explanation": "Simulated response"
+        },
+        {
+          "detection_id": "air_defense_1",
+          "response": "Commit a dedicated group to take out air defense early",
+          "deployment_orders": [
+            4
+          ],
+          "explanation": "Simulated response"
+        },
+        {
+          "detection_id": "eagle_artillery_1",
+          "response": "Commit a dedicated group to take out eagle artillery early",
+          "deployment_orders": [
+            5
+          ],
+          "explanation": "Simulated response"
+        }
+      ],
+      "deployment": [
+        {
+          "order": 1,
+          "action": "Send attackers at inferno_tower_1 (simulated)",
+          "x": 0.43000000000000005,
+          "y": 0.55,
+          "target_id": "inferno_tower_1"
+        },
+        {
+          "order": 2,
+          "action": "Send attackers at inferno_tower_2 (simulated)",
+          "x": 0.63,
+          "y": 0.55,
+          "target_id": "inferno_tower_2"
+        },
+        {
+          "order": 3,
+          "action": "Send attackers at scattershot_1 (simulated)",
+          "x": 0.5800000000000001,
+          "y": 0.35,
+          "target_id": "scattershot_1"
+        },
+        {
+          "order": 4,
+          "action": "Send attackers at air_defense_1 (simulated)",
+          "x": 0.38,
+          "y": 0.39999999999999997,
+          "target_id": "air_defense_1"
+        },
+        {
+          "order": 5,
+          "action": "Send attackers at eagle_artillery_1 (simulated)",
+          "x": 0.53,
+          "y": 0.65,
+          "target_id": "eagle_artillery_1"
+        }
+      ],
+      "spell_timings": [
+        "Use spells when the main group reaches the core (simulated)"
+      ],
+      "possible_trap_zones": [
+        {
+          "polygon": [
+            {
+              "x": 0.45,
+              "y": 0.7
+            },
+            {
+              "x": 0.55,
+              "y": 0.7
+            },
+            {
+              "x": 0.5,
+              "y": 0.78
+            }
+          ],
+          "label": "possible trap zone (uncertain)",
+          "uncertain": true
+        }
+      ],
+      "troops_used": {
+        "dragon": 8,
+        "balloon": 4
+      },
+      "spells_used": {
+        "rage": 2,
+        "freeze": 1
+      },
+      "cc_troops_used": {},
+      "cc_spells_used": {},
+      "heroes_used": [
+        "barbarian_king",
+        "archer_queen"
+      ],
+      "risks": [
+        "Simulated plan: not based on real analysis"
+      ],
+      "assumptions": [
+        "Troop and spell levels not given; assumed adequate (simulated)"
+      ],
+      "missing_info": []
+    },
+    "confidence": 0.6,
+    "risks": [
+      "Simulated plan: not based on real analysis",
+      "Army checked against unverified game data"
+    ],
+    "missing_info": [],
+    "rule_violations": [],
+    "similar_past_runs": [],
+    "cost": {
+      "calls": 5,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "budget_usd": 0.5,
+      "exceeded": false,
+      "includes_scout": true
+    },
+    "explanation": "Recommended plan (not a promise of a win). Revised simulated plan: enter from the south edge and clear threats in order. Entry: South edge (simulated). Army checked against unverified game data (provisional).",
+    "labels": [
+      "recommended",
+      "provisional: unverified game data"
+    ],
+    "game_data_verified": false,
+    "game_data_version": "template-0",
+    "validation_provisional": true
+  },
+  "events": [
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "intake",
+      "status": "passed",
+      "summary": "Army and image present",
+      "payload": null,
+      "ts": 1796388248.4504828
+    },
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "validator",
+      "status": "passed",
+      "summary": "Army valid (provisional: unverified game data)",
+      "payload": null,
+      "ts": 1796388248.4513953
+    },
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "tactician",
+      "status": "completed",
+      "summary": "Plan attempt 1: Simulated plan: enter from the south edge and clear threats in order.",
+      "payload": {
+        "plan": {
+          "summary": "Simulated plan: enter from the south edge and clear threats in order.",
+          "entry": {
+            "point": {
+              "x": 0.5,
+              "y": 0.95
+            },
+            "label": "South edge (simulated)"
+          },
+          "funnel": "Funnel toward the core from the south (simulated)",
+          "funnel_points": [
+            {
+              "x": 0.4,
+              "y": 0.85
+            },
+            {
+              "x": 0.6,
+              "y": 0.85
+            }
+          ],
+          "priority_targets": [
+            "inferno_tower_1",
+            "inferno_tower_2",
+            "scattershot_1",
+            "air_defense_1",
+            "eagle_artillery_1"
+          ],
+          "threat_responses": [
+            {
+              "detection_id": "inferno_tower_1",
+              "response": "Commit a dedicated group to take out inferno tower early",
+              "deployment_orders": [
+                1
+              ],
+              "explanation": "Simulated response"
+            },
+            {
+              "detection_id": "inferno_tower_2",
+              "response": "Commit a dedicated group to take out inferno tower early",
+              "deployment_orders": [
+                2
+              ],
+              "explanation": "Simulated response"
+            },
+            {
+              "detection_id": "scattershot_1",
+              "response": "Commit a dedicated group to take out scattershot early",
+              "deployment_orders": [
+                3
+              ],
+              "explanation": "Simulated response"
+            },
+            {
+              "detection_id": "air_defense_1",
+              "response": "Commit a dedicated group to take out air defense early",
+              "deployment_orders": [
+                4
+              ],
+              "explanation": "Simulated response"
+            }
+          ],
+          "deployment": [
+            {
+              "order": 1,
+              "action": "Send attackers at inferno_tower_1 (simulated)",
+              "x": 0.43000000000000005,
+              "y": 0.55,
+              "target_id": "inferno_tower_1"
+            },
+            {
+              "order": 2,
+              "action": "Send attackers at inferno_tower_2 (simulated)",
+              "x": 0.63,
+              "y": 0.55,
+              "target_id": "inferno_tower_2"
+            },
+            {
+              "order": 3,
+              "action": "Send attackers at scattershot_1 (simulated)",
+              "x": 0.5800000000000001,
+              "y": 0.35,
+              "target_id": "scattershot_1"
+            },
+            {
+              "order": 4,
+              "action": "Send attackers at air_defense_1 (simulated)",
+              "x": 0.38,
+              "y": 0.39999999999999997,
+              "target_id": "air_defense_1"
+            },
+            {
+              "order": 5,
+              "action": "Send attackers at eagle_artillery_1 (simulated)",
+              "x": 0.53,
+              "y": 0.65,
+              "target_id": "eagle_artillery_1"
+            }
+          ],
+          "spell_timings": [
+            "Use spells when the main group reaches the core (simulated)"
+          ],
+          "possible_trap_zones": [
+            {
+              "polygon": [
+                {
+                  "x": 0.45,
+                  "y": 0.7
+                },
+                {
+                  "x": 0.55,
+                  "y": 0.7
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.78
+                }
+              ],
+              "label": "possible trap zone (uncertain)",
+              "uncertain": true
+            }
+          ],
+          "troops_used": {
+            "dragon": 8,
+            "balloon": 4
+          },
+          "spells_used": {
+            "rage": 2,
+            "freeze": 1
+          },
+          "cc_troops_used": {},
+          "cc_spells_used": {},
+          "heroes_used": [
+            "barbarian_king",
+            "archer_queen"
+          ],
+          "risks": [
+            "Simulated plan: not based on real analysis"
+          ],
+          "assumptions": [
+            "Troop and spell levels not given; assumed adequate (simulated)"
+          ],
+          "missing_info": []
+        }
+      },
+      "ts": 1796388248.4533277
+    },
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "validator",
+      "status": "passed",
+      "summary": "Plan matches the army",
+      "payload": null,
+      "ts": 1796388248.453634
+    },
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "critic",
+      "status": "revision_requested",
+      "summary": "Critic requested 1 change(s)",
+      "payload": {
+        "approved": false,
+        "unaddressed_threats": [
+          "eagle_artillery_1"
+        ],
+        "issues": [
+          "Threat eagle_artillery_1 (eagle_artillery) is not addressed: no threat_response"
+        ],
+        "required_changes": [
+          "Add a concrete threat_response for eagle_artillery_1 (eagle_artillery) linked to existing deployment steps"
+        ]
+      },
+      "ts": 1796388248.4540517
+    },
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "tactician",
+      "status": "completed",
+      "summary": "Plan attempt 2: Revised simulated plan: enter from the south edge and clear threats in order.",
+      "payload": {
+        "plan": {
+          "summary": "Revised simulated plan: enter from the south edge and clear threats in order.",
+          "entry": {
+            "point": {
+              "x": 0.5,
+              "y": 0.95
+            },
+            "label": "South edge (simulated)"
+          },
+          "funnel": "Funnel toward the core from the south (simulated)",
+          "funnel_points": [
+            {
+              "x": 0.4,
+              "y": 0.85
+            },
+            {
+              "x": 0.6,
+              "y": 0.85
+            }
+          ],
+          "priority_targets": [
+            "inferno_tower_1",
+            "inferno_tower_2",
+            "scattershot_1",
+            "air_defense_1",
+            "eagle_artillery_1"
+          ],
+          "threat_responses": [
+            {
+              "detection_id": "inferno_tower_1",
+              "response": "Commit a dedicated group to take out inferno tower early",
+              "deployment_orders": [
+                1
+              ],
+              "explanation": "Simulated response"
+            },
+            {
+              "detection_id": "inferno_tower_2",
+              "response": "Commit a dedicated group to take out inferno tower early",
+              "deployment_orders": [
+                2
+              ],
+              "explanation": "Simulated response"
+            },
+            {
+              "detection_id": "scattershot_1",
+              "response": "Commit a dedicated group to take out scattershot early",
+              "deployment_orders": [
+                3
+              ],
+              "explanation": "Simulated response"
+            },
+            {
+              "detection_id": "air_defense_1",
+              "response": "Commit a dedicated group to take out air defense early",
+              "deployment_orders": [
+                4
+              ],
+              "explanation": "Simulated response"
+            },
+            {
+              "detection_id": "eagle_artillery_1",
+              "response": "Commit a dedicated group to take out eagle artillery early",
+              "deployment_orders": [
+                5
+              ],
+              "explanation": "Simulated response"
+            }
+          ],
+          "deployment": [
+            {
+              "order": 1,
+              "action": "Send attackers at inferno_tower_1 (simulated)",
+              "x": 0.43000000000000005,
+              "y": 0.55,
+              "target_id": "inferno_tower_1"
+            },
+            {
+              "order": 2,
+              "action": "Send attackers at inferno_tower_2 (simulated)",
+              "x": 0.63,
+              "y": 0.55,
+              "target_id": "inferno_tower_2"
+            },
+            {
+              "order": 3,
+              "action": "Send attackers at scattershot_1 (simulated)",
+              "x": 0.5800000000000001,
+              "y": 0.35,
+              "target_id": "scattershot_1"
+            },
+            {
+              "order": 4,
+              "action": "Send attackers at air_defense_1 (simulated)",
+              "x": 0.38,
+              "y": 0.39999999999999997,
+              "target_id": "air_defense_1"
+            },
+            {
+              "order": 5,
+              "action": "Send attackers at eagle_artillery_1 (simulated)",
+              "x": 0.53,
+              "y": 0.65,
+              "target_id": "eagle_artillery_1"
+            }
+          ],
+          "spell_timings": [
+            "Use spells when the main group reaches the core (simulated)"
+          ],
+          "possible_trap_zones": [
+            {
+              "polygon": [
+                {
+                  "x": 0.45,
+                  "y": 0.7
+                },
+                {
+                  "x": 0.55,
+                  "y": 0.7
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.78
+                }
+              ],
+              "label": "possible trap zone (uncertain)",
+              "uncertain": true
+            }
+          ],
+          "troops_used": {
+            "dragon": 8,
+            "balloon": 4
+          },
+          "spells_used": {
+            "rage": 2,
+            "freeze": 1
+          },
+          "cc_troops_used": {},
+          "cc_spells_used": {},
+          "heroes_used": [
+            "barbarian_king",
+            "archer_queen"
+          ],
+          "risks": [
+            "Simulated plan: not based on real analysis"
+          ],
+          "assumptions": [
+            "Troop and spell levels not given; assumed adequate (simulated)"
+          ],
+          "missing_info": []
+        }
+      },
+      "ts": 1796388248.455638
+    },
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "validator",
+      "status": "passed",
+      "summary": "Plan matches the army",
+      "payload": null,
+      "ts": 1796388248.455974
+    },
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "critic",
+      "status": "passed",
+      "summary": "Critic approved the plan",
+      "payload": {
+        "approved": true,
+        "unaddressed_threats": [],
+        "issues": [],
+        "required_changes": []
+      },
+      "ts": 1796388248.456313
+    },
+    {
+      "run_id": "4a752499f7694dd69e3983d39b72aece",
+      "agent": "reviewer",
+      "status": "passed",
+      "summary": "Final status: approved",
+      "payload": {
+        "report": {
+          "status": "approved",
+          "confidence": 0.6,
+          "risks": [
+            "Simulated plan: not based on real analysis",
+            "Army checked against unverified game data"
+          ],
+          "missing_info": [],
+          "rule_violations": [],
+          "similar_past_runs": [],
+          "cost": {
+            "calls": 5,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usd": 0.0,
+            "budget_usd": 0.5,
+            "exceeded": false,
+            "includes_scout": true
+          },
+          "explanation": "Recommended plan (not a promise of a win). Revised simulated plan: enter from the south edge and clear threats in order. Entry: South edge (simulated). Army checked against unverified game data (provisional).",
+          "labels": [
+            "recommended",
+            "provisional: unverified game data"
+          ],
+          "game_data_verified": false,
+          "game_data_version": "template-0",
+          "validation_provisional": true
+        }
+      },
+      "ts": 1796388248.456606
+    }
+  ],
+  "cost": {
+    "calls": 5,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usd": 0.0,
+    "budget_usd": 0.5,
+    "exceeded": false,
+    "includes_scout": true
+  },
+  "provider": "mock",
+  "simulated": true,
+  "image_width": 800,
+  "image_height": 600,
+  "created_at": "2026-12-04T12:44:08+00:00"
+}
