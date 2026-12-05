@@ -1,0 +1,24 @@
+# Render blueprint: New + -> Blueprint -> pick this repo. One free web service from the Dockerfile (D-46).
+services:
+  - type: web
+    name: warroom
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: LLM_PROVIDER
+        value: mock              # public demo: no keys, no cost. Switch to anthropic only with the budget caps below.
+      - key: MAX_LLM_CALLS_PER_RUN
+        value: "10"
+      - key: MAX_RUN_BUDGET_USD
+        value: "0.50"
+      - key: MAX_CONCURRENT_RUNS
+        value: "2"
+      - key: LLM_API_KEY
+        sync: false              # set in the Render dashboard, never in this file
+      - key: LLM_MODEL
+        sync: false
+      - key: COC_API_TOKEN
+        sync: false

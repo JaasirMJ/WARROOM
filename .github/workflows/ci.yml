@@ -83,3 +83,21 @@ jobs:
         with:
           python-version-file: .python-version
       - run: python scripts/check_secrets.py
+  docker:
+    # D-46: the deployable image builds, starts, serves the website and the API on one port
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t warroom .
+      - name: Start and probe
+        run: |
+          docker run -d --name warroom -p 8000:8000 warroom
+          for i in $(seq 1 30); do curl -fsS http://localhost:8000/health && break; sleep 2; done
+          curl -fsS http://localhost:8000/health | grep -q '"llm_provider":"mock"'
+          curl -fsS -H 'Accept: text/html' http://localhost:8000/demo | grep -q '<div id="root">'
+          curl -fsS http://localhost:8000/history | grep -q '^\['
+          curl -fsS -o /dev/null http://localhost:8000/demo-kit/base.png
+      - name: Logs on failure
+        if: failure()
+        run: docker logs warroom

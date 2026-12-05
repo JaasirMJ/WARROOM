@@ -66,6 +66,7 @@ class Settings:
     use_cache_fallback: bool
     data_dir: Path
     frontend_origin: str
+    frontend_dist: Path          # built website served by the API when it exists (D-46)
     max_upload_mb: int
     max_image_pixels: int
     max_stored_scans: int
@@ -119,6 +120,7 @@ def settings() -> Settings:
         use_cache_fallback=_bool("USE_CACHE_FALLBACK", True),
         data_dir=_path("DATA_DIR", "backend/data"),
         frontend_origin=_strip(os.environ.get("FRONTEND_ORIGIN")) or "http://localhost:5173",
+        frontend_dist=_path("FRONTEND_DIST", "frontend/dist"),
         max_upload_mb=_int("MAX_UPLOAD_MB", 10),
         max_image_pixels=_int("MAX_IMAGE_PIXELS", 40_000_000),
         max_stored_scans=_int("MAX_STORED_SCANS", 50),

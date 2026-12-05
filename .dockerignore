@@ -1,0 +1,16 @@
+# keep secrets, local environments and build output out of the image
+.env
+.git
+**/node_modules
+**/.venv
+**/venv
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+backend/data
+backend/models
+e2e
+docs
+*.mp4
+*.mov
+*.mkv

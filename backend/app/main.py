@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import config, demo_kit, service, service_rules
+from . import config, demo_kit, service, service_rules, spa
 from .images import CHUNK
 from .schemas import (AdviceReport, AgentEvent, BaseMap, AttackPlan, LayoutCheckRequest, LayoutCheckResponse,
                       LiveCallResponse, LiveStateRequest, LootRequest, LootResponse, OutcomeRequest, HistoryItem, ScanLogItem,
@@ -36,6 +36,9 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="WARROOM", version="0.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=[SETTINGS.frontend_origin], allow_credentials=False,
                    allow_methods=["*"], allow_headers=["*"])
+if spa.dist_ready(SETTINGS.frontend_dist):
+    # one-URL deployment: the built website is served by this server too (D-46)
+    app.add_middleware(spa.SpaMiddleware, dist=SETTINGS.frontend_dist)
 
 
 # ---------------------------------------------------------------- error handling (R19)

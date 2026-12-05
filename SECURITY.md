@@ -17,3 +17,9 @@ and do not expose port 8000 to a network. CORS allows only `FRONTEND_ORIGIN`.
 | Game safety | Advisory only: no input automation, no memory reading, no screen capture. |
 
 Report a problem by opening a private issue to the team.
+
+## Public deployment
+
+The deployed site has no login. Keep `LLM_PROVIDER=mock` for a public link, or follow `docs/DEPLOY.md`
+(per-run budget caps plus a provider spending limit) before adding a real key. Secrets are set in the host's
+dashboard only; the image never contains `.env`.

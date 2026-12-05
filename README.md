@@ -45,6 +45,12 @@ every drop, spell and ability three seconds before it is due, on the game's coun
 near Inferno Tower 1"). Exact times come from the verified plan. Talking points:
 [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
+## Deploy
+
+One container serves the website and the API on one URL. On Render: **New + → Blueprint → this repo** (free
+plan, mock mode by default). Locally: `docker build -t warroom .` then `docker run -p 8000:8000 warroom`.
+Details, limits and how to enable a real model safely: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 ## How it is organised
 
 1. **Sign in** with your player tag (or continue as a guest). WARROOM loads your Town Hall, heroes, equipment,
