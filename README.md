@@ -35,9 +35,10 @@ python scripts/run_scenarios.py --images my_bases/*.png --army my_army.json --vi
 
 ## Judges' demo (one click)
 
-Start both servers, open **http://localhost:5173/demo** and press **Start demo**: twelve stages run end to end
-against the real backend (Scout, agents with Critic revision, Verifier, human override with the cost guardrail,
-Advisor, live raid calls, callout view, Village Mode, war score, memory and cost). Talking points:
+Start both servers, open **http://localhost:5173/demo** and press **Start the demo**: WARROOM goes on autopilot
+and operates the real app with a visible cursor (sign-in, army, base upload and Scout, live agents with Critic
+revision, Ask box, human override with the cost guardrail, Advisor, live raid calls, callout view, War Room,
+Village Mode, war score, dashboard). Talking points:
 [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## How it is organised

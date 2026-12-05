@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_STEPS, nextIndex } from "./demoScript";
 
-describe("Judges' demo script", () => {
+describe("Judges' demo script (autopilot)", () => {
   it("covers all four judging criteria", () => {
     expect(new Set(DEMO_STEPS.map((s) => s.criterion))).toEqual(
       new Set([
@@ -12,14 +12,16 @@ describe("Judges' demo script", () => {
       ]),
     );
   });
-  it("has twelve uniquely named stages in product order", () => {
-    expect(DEMO_STEPS.length).toBe(12);
-    expect(new Set(DEMO_STEPS.map((s) => s.id)).size).toBe(12);
-    expect(DEMO_STEPS[0].id).toBe("signin");
-    expect(DEMO_STEPS[DEMO_STEPS.length - 1].id).toBe("dashboard");
+  it("runs uniquely named stages in product order, from sign-in to the dashboard", () => {
+    const ids = DEMO_STEPS.map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids[0]).toBe("signin");
+    expect(ids[ids.length - 1]).toBe("dashboard");
+    expect(ids.indexOf("scan") < ids.indexOf("plan") && ids.indexOf("plan") < ids.indexOf("override")).toBe(true);
+    expect(DEMO_STEPS.every((s) => s.caption.length > 20 && typeof s.run === "function")).toBe(true);
   });
   it("nextIndex stops after the last stage", () => {
-    expect(nextIndex(0, 12)).toBe(1);
-    expect(nextIndex(11, 12)).toBeNull();
+    expect(nextIndex(0, DEMO_STEPS.length)).toBe(1);
+    expect(nextIndex(DEMO_STEPS.length - 1, DEMO_STEPS.length)).toBeNull();
   });
 });

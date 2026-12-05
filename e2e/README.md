@@ -10,7 +10,7 @@ cd e2e
 python api_smoke.py      # 28 HTTP checks against E2E_API_URL (default http://localhost:8000)
 python ui_rules.py       # WARROOM_RULES features (needs a fresh DATA_DIR: memory checks expect no earlier runs)
 python ui_keyboard.py    # keyboard-only use; restart the backend with MAX_LLM_CALLS_PER_RUN=4 for the dialog part
-python ui_demo.py       # the judges' demo: one click runs all 12 stages
+python ui_demo.py       # the judges' demo: the autopilot drives the real app end to end
 ```
 
 Set `E2E_UI_URL` / `E2E_API_URL` if the servers run elsewhere. Screenshots go to `E2E_SHOTS` (default `e2e-screenshots/`).

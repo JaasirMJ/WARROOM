@@ -1,4 +1,5 @@
-"""Judges' demo (D-43): one click runs all twelve stages against the live backend, with no errors."""
+"""Judges' demo (D-43/D-44): the autopilot drives the real app from sign-in to the dashboard with no errors."""
+import re
 import time
 
 from playwright.sync_api import expect, sync_playwright
@@ -12,22 +13,26 @@ with sync_playwright() as p:
     errors: list[str] = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(BASE + "/demo")
-    check_ui("Demo page opens", lambda: expect(page.get_by_role("heading", name="Live demo: WARROOM end to end")).to_be_visible())
-    page.get_by_label("Seconds per stage").select_option("4")
-    page.get_by_role("button", name="▶ Start demo").click()
-    steps = page.locator(".demo-step")
-    deadline = time.time() + 180
+    check_ui("Demo launcher opens", lambda: expect(page.get_by_role("heading", name="Live demo: WARROOM on autopilot")).to_be_visible())
+    page.get_by_label("Speed").select_option("2")
+    page.get_by_role("button", name="▶ Start the demo").click()
+    seen: set[str] = set()
+    text = ""
+    deadline = time.time() + 300
     while time.time() < deadline:
-        classes = [steps.nth(i).get_attribute("class") or "" for i in range(steps.count())]
-        if all("demo-done" in c for c in classes) or any("demo-error" in c for c in classes):
+        bar = page.locator(".ap-bar")
+        text = bar.inner_text() if bar.count() else ""
+        m = re.search(r"(\d+)/\d+ ·", text)
+        if m:
+            seen.add(m.group(1))
+        if "Demo complete" in text or "Stopped:" in text:
             break
-        time.sleep(0.5)
-    done = sum("demo-done" in c for c in classes)
-    alert = page.locator(".demo-stage [role=alert]")
-    check("D-43 all 12 demo stages complete against the backend", done == 12,
-          f"{done}/12" + (f": {alert.inner_text()}" if alert.count() else ""))
-    check_ui("D-43 completion message", lambda: expect(page.get_by_text("Demo complete")).to_be_visible())
-    check("D-43 no page errors during the demo", not errors, "; ".join(errors)[:200])
+        time.sleep(0.3)
+    check("D-44 autopilot reaches the end of the demo", "Demo complete" in text, text.replace("\n", " ")[:200])
+    check("D-44 autopilot visited every stage", len(seen) >= 12, f"{len(seen)} stages seen")
+    check("D-44 demo ends on the real dashboard with this run in history",
+          page.get_by_role("heading", name="Battle history").is_visible() and page.locator(".history-list li").count() > 0)
+    check("D-44 no page errors during the demo", not errors, "; ".join(errors)[:200])
     browser.close()
 
 finish("demo checks")
