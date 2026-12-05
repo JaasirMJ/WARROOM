@@ -4,6 +4,7 @@ import type {
   CocArmyFill,
   CocRoster,
   CocVillageFill,
+  DemoKit,
   ScanLogItem,
   GridOverlay,
   HistoryItem,
@@ -131,6 +132,8 @@ export const api = {
     request<Record<string, unknown>>(`/coc/${kind}/${encodeURIComponent(tag)}`),
   cocArmy: (playerTag: string) => request<CocArmyFill>(`/coc/army/${encodeURIComponent(playerTag)}`),
   cocVillage: (clanTag: string) => request<CocVillageFill>(`/coc/village/${encodeURIComponent(clanTag)}`),
+  demoKit: () => request<DemoKit>("/demo-kit"),
+  demoBaseUrl: `${API_URL}/demo-kit/base.png`,
   scans: (limit = 20) => request<ScanLogItem[]>(`/scans?limit=${limit}`),
   cocRoster: (clanTag: string) => request<CocRoster>(`/coc/roster/${encodeURIComponent(clanTag)}`),
 };

@@ -33,6 +33,13 @@ python scripts/run_scenarios.py --images my_bases/*.png --army my_army.json --vi
                                                                    # with LLM_PROVIDER=anthropic: docs/LIVE_RESULTS.md
 ```
 
+## Judges' demo (one click)
+
+Start both servers, open **http://localhost:5173/demo** and press **Start demo**: twelve stages run end to end
+against the real backend (Scout, agents with Critic revision, Verifier, human override with the cost guardrail,
+Advisor, live raid calls, callout view, Village Mode, war score, memory and cost). Talking points:
+[`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
+
 ## How it is organised
 
 1. **Sign in** with your player tag (or continue as a guest). WARROOM loads your Town Hall, heroes, equipment,

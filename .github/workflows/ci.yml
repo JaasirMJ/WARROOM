@@ -63,7 +63,7 @@ jobs:
           cd backend && MAX_LLM_CALLS_PER_RUN=20 DATA_DIR=$(mktemp -d) nohup uvicorn app.main:app --port 8000 > ../backend.log 2>&1 &
           cd frontend && nohup npx vite preview --port 5173 --strictPort > ../frontend.log 2>&1 &
           for i in $(seq 30); do curl -sf localhost:8000/health && curl -sf localhost:5173 >/dev/null && break; sleep 1; done
-      - run: cd e2e && python api_smoke.py && python ui_rules.py && python ui_core.py
+      - run: cd e2e && python api_smoke.py && python ui_rules.py && python ui_core.py && python ui_demo.py
       - name: Keyboard suite (backend restarted with cap 4 for the budget dialog)
         run: |
           pkill -f "uvicorn app.main:app" || true

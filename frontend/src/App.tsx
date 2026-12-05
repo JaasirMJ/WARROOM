@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { SystemBanners } from "./components/Banners";
 import { Battle } from "./pages/Battle";
+import { Demo } from "./pages/Demo";
 import { Home } from "./pages/Home";
 import { MODES, modeOf, type Mode } from "./lib/modes";
 import { Village } from "./pages/Village";
@@ -49,6 +50,8 @@ export function App() {
       <Rules />
     ) : path === "/intel" ? (
       <Intel />
+    ) : path === "/demo" ? (
+      <Demo />
     ) : path === "/" ? (
       <Home />
     ) : null;
@@ -76,6 +79,13 @@ export function App() {
               <span aria-hidden="true">{MODES[m].icon}</span> {MODES[m].label}
             </Link>
           ))}
+          <Link
+            to="/demo"
+            className={`nav-link nav-demo ${path === "/demo" ? "active" : ""}`}
+            ariaCurrent={path === "/demo"}
+          >
+            <span aria-hidden="true">▶</span> Demo
+          </Link>
         </nav>
         {profile && (
           <div className="player-chip">

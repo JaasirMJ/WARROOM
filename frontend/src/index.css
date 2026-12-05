@@ -1704,3 +1704,71 @@ hr {
 .history-list li {
   margin-bottom: 0.35rem;
 }
+
+/* Judges' demo (D-43) */
+.demo-controls {
+  align-items: flex-end;
+  margin: 0.5rem 0 1rem;
+}
+.demo-dwell {
+  max-width: 10rem;
+}
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .demo-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.demo-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.demo-step {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.demo-current {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+.demo-done .demo-icon {
+  color: var(--success, #2e7d32);
+}
+.demo-error .demo-icon {
+  color: var(--danger, #b3261e);
+}
+.demo-icon {
+  font-weight: 900;
+  width: 1.2rem;
+  text-align: center;
+}
+.demo-narration {
+  font-size: 1.05rem;
+  color: var(--ink);
+  border-left: 4px solid var(--gold);
+  padding-left: 0.75rem;
+}
+.demo-det {
+  white-space: nowrap;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

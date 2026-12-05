@@ -643,3 +643,21 @@ export interface ScanLogItem {
   height: number;
   image_available: boolean;
 }
+
+/* ---------------- Judges' demo kit (backend/app/demo_kit.py, D-43) */
+export interface DemoKit {
+  label: string;
+  player: { name: string; town_hall: number; clan: string; note: string };
+  army: ArmyInput;
+  mode: string;
+  village: VillageInput;
+  live_states: {
+    elapsed: string;
+    destruction: number;
+    th_alive: boolean;
+    stars?: number;
+    hero_hp?: Record<string, number>;
+    defenses_alive?: string[];
+  }[];
+  war: { bases_per_side: number; attacks: CocWarAttack[] };
+}

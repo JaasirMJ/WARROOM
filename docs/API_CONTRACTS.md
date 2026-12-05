@@ -40,6 +40,8 @@ Request/response models: `backend/app/schemas.py` (spec Section 7.4). Errors: `E
 | POST | `/loot/estimate` | `LootRequest` | `LootResponse` (available=false until config filled) |
 | POST | `/war/score` | `WarScoreRequest` | `WarScoreResponse` |
 | GET | `/coc/{player|war|cwl}/{tag}` | | API data, source "api" (503 no token, 403 IP not allowed) |
+| GET | `/demo-kit` | | Judges' demo inputs: sample player, army, village, live-call moments, war attacks (D-43) |
+| GET | `/demo-kit/base.png` | | Illustrated enemy base (PNG, labelled as an illustration) for the demo's Scout stage |
 | GET | `/scans?limit=50` | | `ScanLogItem[]`, newest first: kind, detections, threats, unknown, size, `image_available` (D-42) |
 | GET | `/coc/army/{player_tag}` | | `CocArmyFill`: `profile` (clan, league, trophies, war stars), Town Hall, home-village heroes, `hero_loadout` (worn equipment), `unlocked_equipment`, `player_levels` (spells keyed like game data: "Rage Spell" -> `rage`), `notes` |
 | GET | `/coc/village/{clan_tag}` | | `CocVillageFill`: war window, CWL battle days (this clan's war in each drawn round), ongoing Raid Weekend, gold pass end, all in minutes from now; `notes` say what the API did not have |

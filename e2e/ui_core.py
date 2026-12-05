@@ -209,7 +209,7 @@ with sync_playwright() as p:
 
     # deliberate errors: the fake-PDF upload (415) and the login without a Clash of Clans token (503)
     real = [e for e in console_errors if "status of 415" not in e and "status of 503" not in e]
-    for path in ["/", "/battle", "/village", "/war-room", "/history", "/rules", "/intel"]:
+    for path in ["/", "/battle", "/village", "/war-room", "/history", "/rules", "/intel", "/demo"]:
         page.goto(BASE + path)
         page.wait_for_timeout(400)
         problems = audit(page)

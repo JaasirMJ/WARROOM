@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import config, service, service_rules
+from . import config, demo_kit, service, service_rules
 from .images import CHUNK
 from .schemas import (AdviceReport, AgentEvent, BaseMap, AttackPlan, LayoutCheckRequest, LayoutCheckResponse,
                       LiveCallResponse, LiveStateRequest, LootRequest, LootResponse, OutcomeRequest, HistoryItem, ScanLogItem,
@@ -183,6 +183,16 @@ def put_rules(new_rules: list[UserRule]):
 @app.post("/village/plan", response_model=VillageResponse)
 def village_plan(v: VillageInput):
     return service.village_plan(v)
+
+
+@app.get("/demo-kit")
+def demo_kit_route():
+    return demo_kit.kit()
+
+
+@app.get("/demo-kit/base.png")
+def demo_kit_base():
+    return Response(content=demo_kit.base_png(), media_type="image/png", headers={"Cache-Control": "no-store"})
 
 
 @app.get("/demo/{name:path}")
