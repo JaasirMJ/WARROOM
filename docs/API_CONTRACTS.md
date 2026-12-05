@@ -40,6 +40,12 @@ Request/response models: `backend/app/schemas.py` (spec Section 7.4). Errors: `E
 | POST | `/loot/estimate` | `LootRequest` | `LootResponse` (available=false until config filled) |
 | POST | `/war/score` | `WarScoreRequest` | `WarScoreResponse` |
 | GET | `/coc/{player|war|cwl}/{tag}` | | API data, source "api" (503 no token, 403 IP not allowed) |
+| GET | `/scans?limit=50` | | `ScanLogItem[]`, newest first: kind, detections, threats, unknown, size, `image_available` (D-42) |
+| GET | `/coc/army/{player_tag}` | | `CocArmyFill`: `profile` (clan, league, trophies, war stars), Town Hall, home-village heroes, `hero_loadout` (worn equipment), `unlocked_equipment`, `player_levels` (spells keyed like game data: "Rage Spell" -> `rage`), `notes` |
+| GET | `/coc/village/{clan_tag}` | | `CocVillageFill`: war window, CWL battle days (this clan's war in each drawn round), ongoing Raid Weekend, gold pass end, all in minutes from now; `notes` say what the API did not have |
+| GET | `/coc/roster/{clan_tag}` | | `CocRoster`: current war, else the live CWL round; both sides' totals, line-ups by map position, every attack shaped for `POST /war/score` |
+
+CoC errors: 503 no token or Supercell rate limit / maintenance; 403 token IP not allowed, or "war log is private" when the API body says `accessDenied`; 404 unknown tag or lookup.
 
 New override actions: `approve_plan`, `edit_drop` ({phase, drop, at}), `edit_grid` ({grid}); `/overrides/log` also accepts `toggle_rule`.
 `AnalyzeRequest.mode` selects the battle mode. `FinalReport` adds verifier, objections, critic_score, rounds_used, stop_reason, hard_failures, human_decision.

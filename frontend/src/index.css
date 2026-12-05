@@ -1593,3 +1593,114 @@ hr {
   font-weight: 700;
   color: var(--ink);
 }
+
+/* Clash of Clans auto-fill (R14) */
+.coc-fill {
+  margin: 8px 0 12px;
+}
+.coc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+.coc-row .field {
+  flex: 1 1 160px;
+}
+.coc-notes {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.roster {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+/* Modes: the top bar picks Battle Mode or Village Mode; the mode bar lists its pages and what it covers */
+.nav-mode {
+  border: 2px solid transparent;
+}
+.player-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fbf0cf;
+  font-weight: 700;
+}
+.player-chip .btn {
+  background: transparent;
+  color: #fbf0cf;
+  border-color: #fbf0cf;
+  box-shadow: none;
+}
+.player-chip .btn:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+.mode-bar {
+  /* not sticky: a pinned bar would cover the top of the base map while calibrating the grid */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.4rem 1.25rem;
+  background: var(--bg-deep);
+  border-bottom: 3px solid var(--border);
+}
+.mode-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.mode-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+}
+.mode-link:hover {
+  border-color: var(--border);
+}
+.mode-link.active {
+  background: var(--gold);
+  border-color: var(--border);
+}
+.mode-covers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mode-covers li {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+
+/* Login and dashboard */
+.login-page {
+  display: flex;
+  justify-content: center;
+}
+.login-card {
+  max-width: 560px;
+  width: 100%;
+}
+.glimpse,
+.history-list {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.1rem;
+}
+.glimpse li,
+.history-list li {
+  margin-bottom: 0.35rem;
+}

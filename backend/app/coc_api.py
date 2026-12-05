@@ -49,11 +49,36 @@ def norm(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower().replace(".", "")).strip("_")
 
 
+def unit_name(group: str, name: str) -> str:
+    """API display name -> WARROOM game-data key. The API calls spells "Rage Spell"; game data says "rage"."""
+    key = norm(name)
+    if group == "spells" and key.endswith("_spell"):
+        key = key[: -len("_spell")]
+    return key
+
+
 def norm_tag(tag: str) -> str:
     tag = tag.strip().upper()
     if not re.fullmatch(r"#?[0-9A-Z]{3,15}", tag):
         raise CocApiError(422, "Invalid tag (use the # tag from the game, e.g. #2PP)")
     return tag if tag.startswith("#") else "#" + tag
+
+
+def _error_message(e: urllib.error.HTTPError) -> str:
+    """The API answers 403 both for a token used from the wrong IP and for a clan with a private war log;
+    its JSON body says which ("accessDenied.invalidIp" vs "accessDenied")."""
+    reason = ""
+    try:
+        body = e.read() if e.fp is not None else b""
+        reason = str(json.loads(body.decode("utf-8") or "{}").get("reason", ""))
+    except (ValueError, OSError):
+        pass
+    if e.code == 403:
+        if reason == "accessDenied":
+            return "Access denied: this clan's war log is private (make it public in clan settings)"
+        return "Token rejected (check the token's allowed IP)"
+    return {404: "Not found (check the tag)", 429: "Clash of Clans API rate limit",
+            503: "Clash of Clans API in maintenance"}.get(e.code, f"API error {e.code}")
 
 
 def _get(path: str) -> dict:
@@ -63,9 +88,7 @@ def _get(path: str) -> dict:
     try:
         return json.loads(_opener(req, 15.0).decode("utf-8"))
     except urllib.error.HTTPError as e:
-        msg = {403: "Token rejected (check the token's allowed IP)", 404: "Not found (check the tag)",
-               429: "Clash of Clans API rate limit", 503: "Clash of Clans API in maintenance"}.get(e.code, f"API error {e.code}")
-        raise CocApiError(e.code, msg)
+        raise CocApiError(e.code, _error_message(e))
     except (urllib.error.URLError, TimeoutError):
         raise CocApiError(502, "Could not reach the Clash of Clans API")
 
@@ -77,7 +100,7 @@ def player(tag: str) -> dict:
     for group in ("troops", "spells", "heroes"):
         for u in data.get(group, []) or []:
             if u.get("village", "home") == "home" and "level" in u:
-                levels[norm(u["name"])] = int(u["level"])
+                levels[unit_name(group, u["name"])] = int(u["level"])
     equipped = {norm(h["name"]): [norm(e["name"]) for e in h.get("equipment", []) or []]
                 for h in data.get("heroes", []) or [] if h.get("village", "home") == "home"}
     for e in data.get("heroEquipment", []) or []:

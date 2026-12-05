@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Badge, ReportStatusBadge } from "../components/Badges";
 import { friendlyError } from "../lib/polling";
 import { api } from "../services/api";
-import type { HistoryItem, LootResponse, WarScoreResponse } from "../types/api";
+import { rosterToAttackLines } from "../lib/cocFill";
+import type { CocRoster, HistoryItem, LootResponse, WarScoreResponse } from "../types/api";
 
 export function History() {
   const [items, setItems] = useState<HistoryItem[] | null>(null);
@@ -64,11 +65,54 @@ export function History() {
   );
 }
 
+function RosterView({ roster }: { roster: CocRoster }) {
+  if (!roster.kind || !roster.us || !roster.them) {
+    return <p className="note">{roster.notes.join(" ") || "No war right now."}</p>;
+  }
+  return (
+    <div className="roster">
+      <p className="note">
+        {roster.kind === "cwl" ? "CWL round" : "War"} ({roster.state}): {roster.us.name} {roster.us.stars}★{" "}
+        {roster.us.destruction}% vs {roster.them.name} {roster.them.stars}★ {roster.them.destruction}%{" "}
+        <Badge tone="info">src: api</Badge>
+      </p>
+      <table className="table small">
+        <caption className="muted small">
+          Enemy line-up: pick a target, then scout its base on the Battle page. Real attacks were copied into War score.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Enemy</th>
+            <th scope="col">TH</th>
+            <th scope="col">Best hit on it</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(roster.opponents ?? []).map((m) => (
+            <tr key={m.tag}>
+              <td>{m.map_position}</td>
+              <td>{m.name}</td>
+              <td>{m.town_hall}</td>
+              <td>
+                {m.best_attack_against
+                  ? `${m.best_attack_against.stars}★ ${m.best_attack_against.destruction}%`
+                  : "not attacked"}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function Intel() {
   const [tag, setTag] = useState("");
   const [clan, setClan] = useState("");
   const [cocOut, setCocOut] = useState<string | null>(null);
   const [cocErr, setCocErr] = useState<string | null>(null);
+  const [roster, setRoster] = useState<CocRoster | null>(null);
   const [attacks, setAttacks] = useState("us,1,3,100\nthem,1,2,85\nthem,2,1,60");
   const [bases, setBases] = useState("2");
   const [score, setScore] = useState<WarScoreResponse | null>(null);
@@ -84,6 +128,21 @@ export function Intel() {
         setCocErr(null);
       })
       .catch((e) => setCocErr(friendlyError(e)));
+
+  function loadRoster() {
+    api
+      .cocRoster(clan)
+      .then((r) => {
+        setRoster(r);
+        setCocErr(null);
+        if (r.kind && r.team_size) {
+          // real attacks so far go straight into the war-score box (R11)
+          setAttacks(rosterToAttackLines(r));
+          setBases(String(r.team_size));
+        }
+      })
+      .catch((e) => setCocErr(friendlyError(e)));
+  }
 
   function scoreWar() {
     const rows = attacks
@@ -170,7 +229,11 @@ export function Intel() {
             >
               CWL state
             </button>
+            <button type="button" className="btn btn-secondary btn-sm" disabled={!clan} onClick={loadRoster}>
+              War roster
+            </button>
           </div>
+          {roster && <RosterView roster={roster} />}
           {cocErr && (
             <div className="banner banner-warning" role="alert">
               {cocErr}

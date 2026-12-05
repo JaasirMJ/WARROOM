@@ -130,7 +130,8 @@ rule("R12.3", "12.3 Memory", "SOFT", "Past attacks stored; agents cite relevant 
 rule("R12.4", "12.4 User rules", "HARD", "User rules are treated as HARD by the Verifier.", "rules.check_battle + village planner")
 rule("R13", "13 Dashboard", "INFO", "Annotated map, agent panel, timeline, ledger, overrides, run log.", "frontend")
 rule("R14", "14 Data sources", "INFO", "CoC API for player/clan/war; layout from screenshot or manual tags; timers from user.",
-     "coc_api.py (needs COC_API_TOKEN)", "partial", "API calls need a token and an allowed IP; not reachable from the build sandbox.")
+     "coc_api.py + coc_sync.py (army/village auto-fill, war roster; needs COC_API_TOKEN)", "partial",
+     "API calls need a token and an allowed IP; layouts, builder timers and resources are not in the API.")
 rule("W-PLAN", "WARROOM spec 8.7", "HARD", "Entry label, funnel description + points and deployment must be present.", "agents.critic")
 rule("W-TRAP", "WARROOM spec rule 6", "HARD", "Trap zones are labelled possible/uncertain; no confidence number.", "agents.critic")
 # WARROOM spec v2 rule kept

@@ -14,7 +14,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from . import config, service, service_rules
 from .images import CHUNK
 from .schemas import (AdviceReport, AgentEvent, BaseMap, AttackPlan, LayoutCheckRequest, LayoutCheckResponse,
-                      LiveCallResponse, LiveStateRequest, LootRequest, LootResponse, OutcomeRequest, HistoryItem,
+                      LiveCallResponse, LiveStateRequest, LootRequest, LootResponse, OutcomeRequest, HistoryItem, ScanLogItem,
                       WarScoreRequest, WarScoreResponse, LayoutSlot, WarState, AnalyzeRequest, AnalyzeResponse, CostSummary, HealthResponse,
                       OkResponse, OverrideLogRequest, OverrideRecord, OverrideResponse,
                       RunOverrideRequest, RunStatusResponse, ScoutResponse, UserRule, VideoScoutResponse,
@@ -215,6 +215,11 @@ def run_live_call(run_id: str, st: LiveStateRequest):
 @app.post("/runs/{run_id}/outcome", response_model=OkResponse)
 def run_outcome(run_id: str, req: OutcomeRequest):
     return service_rules.run_outcome(run_id, req)
+
+
+@app.get("/scans", response_model=list[ScanLogItem])
+def scans(limit: int = 50):
+    return service.scan_history(max(1, min(limit, 200)))
 
 
 @app.get("/history", response_model=list[HistoryItem])

@@ -118,3 +118,11 @@ def test_security_headers(client):
     assert r.headers["x-content-type-options"] == "nosniff"
     assert r.headers["x-frame-options"] == "DENY"
     assert "default-src 'none'" in r.headers["content-security-policy"]
+
+
+def test_scans_route_lists_scan_history(client):
+    from tests.samples import png_bytes
+    up = client.post("/battle/scout", files={"file": ("base.png", png_bytes(), "image/png")})
+    assert up.status_code == 200
+    rows = client.get("/scans").json()
+    assert rows[0]["scan_id"] == up.json()["scan_id"] and rows[0]["image_available"] is True

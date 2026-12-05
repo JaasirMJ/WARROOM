@@ -5,6 +5,8 @@ import { Badge, SourceBadge } from "../components/Badges";
 import { AskBox } from "../components/AskBox";
 import { Blueprint, DEFAULT_LAYERS, type Layers } from "../components/Blueprint";
 import { BattleResult } from "../components/BattleResult";
+import { ArmyCocFill } from "../components/CocFill";
+import { applyArmyFill } from "../lib/cocFill";
 import { LayoutReviewPanel, LiveCallPanel, OutcomePanel } from "../components/RulesPanels";
 import { useGridOverlay } from "../hooks/useGridOverlay";
 import { useRunPoller } from "../hooks/useRunPoller";
@@ -58,7 +60,13 @@ interface Scan {
 
 export function Battle() {
   const session = useSession();
-  const [draft, setDraft] = useState<ArmyDraft>(() => loadJSON("warroom.army", EMPTY_ARMY));
+  const { profile } = session;
+  const [draft, setDraft] = useState<ArmyDraft>(() => {
+    const saved = loadJSON<ArmyDraft | null>("warroom.army", null);
+    if (saved) return saved;
+    // first visit after signing in: Town Hall, heroes, levels and worn equipment from the API (R14)
+    return profile?.player ? applyArmyFill(EMPTY_ARMY, profile.player) : EMPTY_ARMY;
+  });
   const [neverTroop, setNeverTroop] = useState("");
   const [maxCost, setMaxCost] = useState("");
   const [scan, setScan] = useState<Scan | null>(null);
@@ -309,6 +317,7 @@ export function Battle() {
               ))}
             </select>
           </label>
+          <ArmyCocFill onFill={setDraft} />
           <ArmyForm value={draft} onChange={setDraft} />
           <div className="actions">
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setDraft(armyToDraft(DEMO_ARMY))}>

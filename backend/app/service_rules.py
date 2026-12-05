@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Callable, Optional
 
-from . import coc_api, events, gameconfig, layout, live, loot, memory, rules_catalog, war
+from . import coc_api, coc_sync, events, gameconfig, layout, live, loot, memory, rules_catalog, war
 from .errors import ApiError
 from .grid import Grid, blocked_tiles, deploy_check, footprints
 from .schemas import (AttackPlan, BaseMap, HistoryItem, LayoutCheckRequest, LayoutCheckResponse, LiveCallResponse,
@@ -94,8 +94,12 @@ def war_score(req: WarScoreRequest) -> WarScoreResponse:
 
 def coc(kind: str, tag: str) -> dict:
     try:
-        lookups: dict[str, Callable[[str], dict]] = {"player": coc_api.player, "war": coc_api.current_war,
-                                                     "cwl": coc_api.cwl_state}
+        lookups: dict[str, Callable[[str], dict]] = {
+            "player": coc_api.player, "war": coc_api.current_war, "cwl": coc_api.cwl_state,
+            "army": coc_sync.army_fill, "village": coc_sync.village_fill, "roster": coc_sync.war_roster}
+        if kind not in lookups:
+            raise ApiError(404, f"Unknown lookup '{kind}' (use one of: {', '.join(lookups)})")
         return lookups[kind](tag)
     except coc_api.CocApiError as exc:
-        raise ApiError(exc.status, exc.message)
+        # a Supercell rate limit is not WARROOM's "too many runs" (429): report it as the upstream being busy
+        raise ApiError(503 if exc.status == 429 else exc.status, exc.message)

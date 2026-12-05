@@ -285,3 +285,18 @@ def test_r3_5_a_dead_zone_inside_range_min_is_sent_to_the_dashboard():
     base = BaseMap.model_validate({"grid": GRID, "detections": [det("ss_1", "scattershot", 0.5, 0.5)]})
     ring = next(r for r in service_rules.grid_overlay(base)["ranges"] if r["id"] == "ss_1")
     assert ring["range_min"] == 3 and ring["range_max"] == 10 and ring["targets"] == "both"
+
+
+def test_scan_history_is_persisted_without_images_newest_first():
+    """Dashboard scan history: details of every scan survive a restart; the image does not (it is never written)."""
+    a = service.battle_scout([png_bytes()])
+    b = service.battle_scout([png_bytes(80, 60)])
+    hist = service.scan_history()
+    assert [h.scan_id for h in hist[:2]] == [b.scan_id, a.scan_id]
+    assert hist[0].kind == "image" and hist[0].detections == len(b.base_map.detections) and hist[0].image_available
+    raw = (config.settings().data_dir / "scans.json").read_text()
+    assert "png" not in raw.lower() and "base64" not in raw.lower()
+    from app import state
+    state.reset()                                   # simulate a backend restart (in-memory scans are gone)
+    after = service.scan_history()
+    assert after[0].scan_id == b.scan_id and not after[0].image_available

@@ -553,3 +553,93 @@ export interface LootResponse {
   estimate: Record<string, number>;
   notes: string[];
 }
+
+/* ---------------- Clash of Clans API auto-fill (R14; backend/app/coc_sync.py) */
+export type HeroLoadout = NonNullable<ArmyInput["hero_loadout"]>[number];
+export interface CocPlayerProfile {
+  exp_level: number | null;
+  trophies: number | null;
+  best_trophies: number | null;
+  war_stars: number | null;
+  league: string | null;
+  role: string | null;
+  war_preference: string | null;
+  clan: { tag: string; name: string; level: number | null } | null;
+}
+export interface CocArmyFill {
+  source: "api";
+  tag: string;
+  name: string;
+  town_hall: number;
+  profile?: CocPlayerProfile;
+  heroes_available: string[];
+  hero_display_names: string[];
+  hero_loadout: HeroLoadout[];
+  player_levels: Record<string, number>;
+  unlocked_equipment: Record<string, string[]>;
+  notes: string[];
+}
+export interface CocWindow {
+  start: number;
+  end: number;
+  label: string;
+}
+export interface CocVillageFill {
+  source: "api";
+  war_state: "none" | "preparation" | "battle";
+  war_start_in_minutes: number | null;
+  war_end_in_minutes: number | null;
+  cwl_windows: CocWindow[];
+  raid_windows: CocWindow[];
+  gold_pass_ends_in_minutes: number | null;
+  notes: string[];
+}
+export interface CocRosterMember {
+  tag: string;
+  name: string;
+  town_hall: number;
+  map_position: number;
+  attacks_used: number;
+  best_attack_against: { stars: number; destruction: number } | null;
+}
+export interface CocRosterSide {
+  tag: string;
+  name: string;
+  stars: number;
+  destruction: number;
+  attacks: number;
+}
+export interface CocWarAttack {
+  attacker: string;
+  side: "us" | "them";
+  target_base: string;
+  stars: number;
+  destruction: number;
+}
+export interface CocRoster {
+  source: "api";
+  kind: "war" | "cwl" | null;
+  state: string;
+  team_size?: number;
+  attacks_per_member?: number;
+  us?: CocRosterSide;
+  them?: CocRosterSide;
+  our_members?: CocRosterMember[];
+  opponents?: CocRosterMember[];
+  attacks?: CocWarAttack[];
+  notes: string[];
+}
+
+export interface ScanLogItem {
+  scan_id: string;
+  ts: number;
+  kind: "image" | "video";
+  image_ok: boolean;
+  detections: number;
+  threats: number;
+  unknown: number;
+  scout_mode: string | null;
+  width: number;
+  height: number;
+  image_available: boolean;
+}

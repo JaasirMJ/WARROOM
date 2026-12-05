@@ -205,6 +205,21 @@ class HistoryItem(BaseModel):          # M10
     outcome: Optional[str] = None
 
 
+class ScanLogItem(BaseModel):
+    """One Scout run, kept in DATA_DIR/scans.json. Details only: the image itself is never written to disk."""
+    scan_id: str
+    ts: float
+    kind: Literal["image", "video"]
+    image_ok: bool
+    detections: int
+    threats: int
+    unknown: int
+    scout_mode: Optional[str] = None
+    width: int
+    height: int
+    image_available: bool = False      # the processed image is still in memory (lost on backend restart)
+
+
 class SimilarRun(BaseModel):           # M10
     run_id: str
     ts: float
@@ -407,6 +422,7 @@ __all__ = [
     "ErrorResponse",
     "HealthResponse",
     "HistoryItem",
+    "ScanLogItem",
     "LayoutBuilding",
     "LayoutCheckRequest",
     "LayoutCheckResponse",

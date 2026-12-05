@@ -1,16 +1,27 @@
 import { useState } from "react";
 import { SourceBadge } from "../components/Badges";
+import { VillageCocFill } from "../components/CocFill";
 import { VillageResult } from "../components/VillageResult";
 import { friendlyError } from "../lib/polling";
-import { loadJSON, saveJSON } from "../lib/session";
+import { applyVillageFill } from "../lib/cocFill";
+import { windowsNow } from "../lib/profile";
+import { loadJSON, saveJSON, useSession } from "../lib/session";
 import { api, ApiError } from "../services/api";
 import type { CandidateCategory, VillageInput, VillageResponse } from "../types/api";
 import { draftToInput, EMPTY, norm, SAMPLE, type CandRow, type RuleKind, type VillageDraft } from "../lib/villageDraft";
 
 export function Village() {
-  const [d, setD] = useState<VillageDraft>(() =>
-    norm(loadJSON<{ draft: VillageDraft } | null>("warroom.village", null)?.draft ?? EMPTY),
-  );
+  const { profile } = useSession();
+  const [d, setD] = useState<VillageDraft>(() => {
+    const saved = loadJSON<{ draft: VillageDraft } | null>("warroom.village", null)?.draft;
+    if (saved) return norm(saved);
+    // first visit after signing in: start from the player's Town Hall, heroes and clan schedule (R14)
+    if (profile && !profile.guest) {
+      const v = profile.village ? windowsNow(profile.village, profile.loadedAt, Date.now()) : null;
+      return applyVillageFill(EMPTY, v, profile.player);
+    }
+    return EMPTY;
+  });
   const [res, setRes] = useState<VillageResponse | null>(null);
   const [sentInput, setSentInput] = useState<VillageInput | null>(null);
   const [busy, setBusy] = useState(false);
@@ -45,8 +56,10 @@ export function Village() {
     const input = draftToInput(d);
     saveJSON("warroom.village", { draft: d, input, savedAt: Date.now() });
     try {
-      setRes(await api.village(input));
+      const out = await api.village(input);
+      setRes(out);
       setSentInput(input);
+      saveJSON("warroom.villagePlan", { response: out, savedAt: Date.now() });
     } catch (e) {
       setRes(null);
       if (e instanceof ApiError && e.status === 422 && e.details) {
@@ -77,6 +90,7 @@ export function Village() {
             </div>
           </div>
           <p className="muted small">All times are in hours from now.</p>
+          <VillageCocFill onFill={(update) => setD((p) => update(norm(p)))} />
 
           <fieldset className="fieldset">
             <legend>Builders</legend>

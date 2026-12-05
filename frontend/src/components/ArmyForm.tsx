@@ -17,6 +17,10 @@ export interface ArmyDraft {
   cc_spells: Row[];
   cc_troop_capacity: string;
   cc_spell_capacity: string;
+  /** Filled from the Clash of Clans API (source "api"); not edited in the form. */
+  player_levels?: Record<string, number>;
+  hero_loadout?: ArmyInput["hero_loadout"];
+  unlocked_equipment?: Record<string, string[]>;
 }
 
 export const EMPTY_ARMY: ArmyDraft = {
@@ -56,6 +60,9 @@ export function draftToArmy(d: ArmyDraft): ArmyInput {
     cc_spells: rowsToRecord(d.cc_spells),
     cc_troop_capacity: int(d.cc_troop_capacity),
     cc_spell_capacity: int(d.cc_spell_capacity),
+    ...(d.player_levels ? { player_levels: d.player_levels } : {}),
+    ...(d.hero_loadout ? { hero_loadout: d.hero_loadout } : {}),
+    ...(d.unlocked_equipment ? { unlocked_equipment: d.unlocked_equipment } : {}),
   };
 }
 
@@ -71,6 +78,9 @@ export function armyToDraft(a: ArmyInput): ArmyDraft {
     cc_spells: recordToRows(a.cc_spells),
     cc_troop_capacity: String(a.cc_troop_capacity),
     cc_spell_capacity: String(a.cc_spell_capacity),
+    player_levels: a.player_levels,
+    hero_loadout: a.hero_loadout,
+    unlocked_equipment: a.unlocked_equipment,
   };
 }
 

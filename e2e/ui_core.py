@@ -54,10 +54,26 @@ with sync_playwright() as p:
     expect(page.get_by_text("Mock mode: agent outputs are simulated")).to_be_visible()
     check("F-15 mock + unverified banners", page.get_by_text("Unverified game data").is_visible())
     check("F-18 footer disclaimer", "Not affiliated with or endorsed by Supercell" in page.locator("footer").inner_text())
+
+    # ---------------- Login: a player tag loads the profile; without a token the user is told and can go on as guest
+    check_ui("Login screen asks for a player tag", lambda: expect(page.get_by_label("Player tag")).to_be_visible())
+    page.get_by_label("Player tag").fill("#2PP")
+    page.get_by_role("button", name="Load my profile").click()
+    check_ui("R14 login without COC_API_TOKEN explains it and offers guest mode",
+             lambda: expect(page.get_by_text("COC_API_TOKEN is not set")).to_be_visible())
+    page.get_by_role("button", name="Continue as guest").click()
+    check_ui("Dashboard after guest login", lambda: expect(page.get_by_role("heading", name="Command dashboard")).to_be_visible())
+    dash = page.locator("main").inner_text()
+    check("Dashboard sections: economy, layout, war room, battle and scan history",
+          all(h in dash for h in ["Upgrade & Economy Planning", "Your base layout", "War Room glimpse",
+                                  "Battle history", "Scan history"]))
     page.screenshot(path=f"{OUT}/01_overview.png", full_page=True)
 
     # ---------------- Battle: army + screenshot upload
-    page.get_by_role("link", name="Battle").click()
+    page.get_by_role("navigation", name="Main").get_by_role("link", name="Battle Mode").click()
+    covers = page.get_by_label("Battle Mode covers").inner_text()
+    check("Battle Mode bar lists its three criteria", all(c in covers for c in [
+        "Battle & Scouting Intelligence", "Agent Teamwork & Guardrails", "War Room Dashboard & Polish"]))
     expect(page.get_by_role("heading", name="Battle Intelligence")).to_be_visible()
     check("F-04 intake asks one question", page.locator(".intake-q").inner_text().count("?") >= 1,
           page.locator(".intake-q").inner_text())
@@ -154,7 +170,9 @@ with sync_playwright() as p:
     check("A-12 cached demo on neutral grid", page.locator(".blueprint-grid").count() == 1)
 
     # ---------------- Village
-    page.get_by_role("link", name="Village").click()
+    page.get_by_role("navigation", name="Main").get_by_role("link", name="Village Mode").click()
+    check("Village Mode bar lists Upgrade & Economy Planning",
+          "Upgrade & Economy Planning" in page.get_by_label("Village Mode covers").inner_text())
     page.get_by_role("button", name="Load sample").click()
     page.get_by_role("button", name="Plan upgrades").click()
     expect(page.get_by_text("reviewer approved")).to_be_visible(timeout=10000)
@@ -166,8 +184,14 @@ with sync_playwright() as p:
     page.screenshot(path=f"{OUT}/06_village.png", full_page=True)
 
     # ---------------- Overview alerts + War room
-    page.get_by_role("link", name="Overview").click()
+    page.get_by_role("navigation", name="Main").get_by_role("link", name="Home").click()
     check("F-20 overview alerts from saved village", page.get_by_text("War starts within 24 hours.").is_visible())
+    check_ui("Dashboard scan history lists this session's scans",
+             lambda: expect(page.locator(".card", has=page.get_by_role("heading", name="Scan history"))
+                            .get_by_text("buildings").first).to_be_visible())
+    check_ui("Dashboard war room glimpse shows agent events",
+             lambda: expect(page.locator(".glimpse li").first).to_be_visible())
+    check("Dashboard shows the last village plan", "Last plan" in page.locator("main").inner_text())
     page.get_by_role("link", name="View events").first.click()
     expect(page.get_by_role("heading", name="Agent War Room")).to_be_visible()
     expect(page.locator(".tl-item").first).to_be_visible(timeout=10000)
@@ -183,13 +207,14 @@ with sync_playwright() as p:
     check("F-14 usable at 390px (no horizontal overflow)", not overflow)
     m.screenshot(path=f"{OUT}/08_mobile_battle.png", full_page=True)
 
-    real = [e for e in console_errors if "status of 415" not in e]   # the deliberate fake-PDF upload
+    # deliberate errors: the fake-PDF upload (415) and the login without a Clash of Clans token (503)
+    real = [e for e in console_errors if "status of 415" not in e and "status of 503" not in e]
     for path in ["/", "/battle", "/village", "/war-room", "/history", "/rules", "/intel"]:
         page.goto(BASE + path)
         page.wait_for_timeout(400)
         problems = audit(page)
         check(f"a11y audit {path}", not problems, "; ".join(problems)[:200])
-    check("No console errors (besides the deliberate 415)", not real, "; ".join(real)[:300])
+    check("No console errors (besides the deliberate 415 and 503)", not real, "; ".join(real)[:300])
     browser.close()
 
 finish("browser checks")

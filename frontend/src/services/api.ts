@@ -1,6 +1,10 @@
 import type {
   AttackPlan,
   BaseMap,
+  CocArmyFill,
+  CocRoster,
+  CocVillageFill,
+  ScanLogItem,
   GridOverlay,
   HistoryItem,
   LayoutCheckResponse,
@@ -125,4 +129,8 @@ export const api = {
   warScore: (body: unknown) => request<WarScoreResponse>("/war/score", json("POST", body)),
   coc: (kind: "player" | "war" | "cwl", tag: string) =>
     request<Record<string, unknown>>(`/coc/${kind}/${encodeURIComponent(tag)}`),
+  cocArmy: (playerTag: string) => request<CocArmyFill>(`/coc/army/${encodeURIComponent(playerTag)}`),
+  cocVillage: (clanTag: string) => request<CocVillageFill>(`/coc/village/${encodeURIComponent(clanTag)}`),
+  scans: (limit = 20) => request<ScanLogItem[]>(`/scans?limit=${limit}`),
+  cocRoster: (clanTag: string) => request<CocRoster>(`/coc/roster/${encodeURIComponent(clanTag)}`),
 };

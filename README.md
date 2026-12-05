@@ -33,6 +33,16 @@ python scripts/run_scenarios.py --images my_bases/*.png --army my_army.json --vi
                                                                    # with LLM_PROVIDER=anthropic: docs/LIVE_RESULTS.md
 ```
 
+## How it is organised
+
+1. **Sign in** with your player tag (or continue as a guest). WARROOM loads your Town Hall, heroes, equipment,
+   levels, clan and its war / CWL / Raid Weekend schedule from the official Clash of Clans API (`COC_API_TOKEN`).
+2. **Home dashboard:** your profile, Upgrade & Economy Planning (schedule, rule-based hints, alerts, last plan),
+   your base layout (scan it: the API has no layouts), a War Room glimpse, battle history and scan history.
+3. **Battle Mode** (Scout & Plan, War Room, Intel, History, Rules): Battle & Scouting Intelligence, Agent
+   Teamwork & Guardrails, War Room Dashboard & Polish.
+4. **Village Mode** (Upgrade Planner, Rules): Upgrade & Economy Planning.
+
 ## Status
 
 | Part | State |

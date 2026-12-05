@@ -48,6 +48,7 @@ __all__ = [
     "HeroDowntime",
     "HeroLoadout",
     "HistoryItem",
+    "ScanLogItem",
     "Lab",
     "LayoutBuilding",
     "LayoutCheckRequest",

@@ -36,6 +36,7 @@ with sync_playwright() as p:
 
     # calibrate by clicking the 4 corners (same diamond as the scout estimate)
     page.get_by_role("button", name="Re-calibrate grid").click()
+    page.locator(".blueprint").scroll_into_view_if_needed()     # as a user would: all 4 corners on screen
     box = page.locator(".blueprint").bounding_box()
     for x, y in [(0.5, 0.04), (0.96, 0.5), (0.5, 0.96), (0.04, 0.5)]:
         page.mouse.click(box["x"] + box["width"] * x, box["y"] + box["height"] * y)
@@ -126,8 +127,16 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Get player levels").click()
     check_ui("R14 CoC API asks for a token", lambda: expect(page.get_by_text("COC_API_TOKEN is not set")).to_be_visible())
 
+    # R14 auto-fill on the Battle page: without a token the user gets the same clear message, nothing is filled
+    page.get_by_role("navigation", name="Main").get_by_role("link", name="Battle Mode").click()
+    page.get_by_text("Fill from Clash of Clans (player tag)").click()
+    page.get_by_label("Your player tag").fill("#2PP")
+    page.get_by_role("button", name="Fill army").click()
+    check_ui("R14 army auto-fill explains the missing token",
+             lambda: expect(page.locator(".coc-fill").get_by_text("COC_API_TOKEN is not set")).to_be_visible())
+
     # Village rules
-    page.get_by_role("link", name="Village").click()
+    page.get_by_role("navigation", name="Main").get_by_role("link", name="Village Mode").click()
     page.get_by_role("button", name="Load sample").click()
     page.get_by_role("button", name="Plan upgrades").click()
     expect(page.get_by_text("Resource ledger")).to_be_visible(timeout=10000)

@@ -9,23 +9,27 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 import uuid
-from typing import Callable, Iterable, Optional, Union
+from typing import Callable, Iterable, Literal, Optional, Union
 
 from . import config, events, gamedata, images, overrides, pipeline, rules, state, video
+from .constants import THREAT_TYPES
 from .errors import ApiError
+from .jsonstore import append_json_list, read_json
 from .runner import SHUTDOWN_MSG, reset, shutdown_executor, start_executor, submit, wait  # noqa: F401 (re-exported)
 from .agents import advisor, scout
 from .cost import BudgetExceeded, CostTracker
 from .llm import AgentError, ConfigError
 from .provenance import as_manual, normalize
-from .schemas import (AdviceReport, AgentEvent, AnalyzeRequest, AnalyzeResponse, CostSummary, HealthResponse,
+from .schemas import (AdviceReport, ScanLogItem, AgentEvent, AnalyzeRequest, AnalyzeResponse, CostSummary, HealthResponse,
                       LockBuilderLog, OkResponse, OverrideRecord, OverrideResponse, RunStatusResponse, ScoutResponse,
                       ToggleRuleLog, UserRule, VideoFrameInfo, VideoScoutResponse, VillageInput, VillageResponse)
 from .village.planner import plan_village
 from .village.reviewer import review_village
 
 log = logging.getLogger(__name__)
+ScanKind = Literal["image", "video"]
 DEMO_NAME = re.compile(r"^[a-z0-9_-]{1,40}$")
 SCAN_GONE = "Scan not found (the backend may have restarted); upload the image again"
 
@@ -56,7 +60,36 @@ def battle_scout(chunks: Iterable[bytes], content_length: Optional[int] = None) 
     return ScoutResponse(scan_id=scan_id, base_map=base, image_width=img.width, image_height=img.height, cost=cost)
 
 
-def _scout_and_store(img: images.ProcessedImage, extra_assumption: Optional[str] = None):
+def _scan_log_path():
+    return config.settings().data_dir / "scans.json"
+
+
+def _log_scan(scan_id: str, kind: ScanKind, base, img: images.ProcessedImage) -> None:
+    item = ScanLogItem(scan_id=scan_id, ts=time.time(), kind=kind, image_ok=base.image_ok,
+                       detections=len(base.detections),
+                       threats=sum(1 for d in base.detections if d.type in THREAT_TYPES and d.status != "unknown"),
+                       unknown=sum(1 for d in base.detections if d.status == "unknown"),
+                       scout_mode=base.scout_mode, width=img.width, height=img.height)
+    append_json_list(_scan_log_path(), item.model_dump(exclude={"image_available"}),
+                     max_items=config.settings().max_log_entries)
+
+
+def scan_history(limit: int = 50) -> list[ScanLogItem]:
+    """Newest first. `image_available` says whether the image can still be shown (scans live in memory)."""
+    rows = read_json(_scan_log_path(), [])
+    items = []
+    for r in reversed(rows if isinstance(rows, list) else []):
+        try:
+            item = ScanLogItem.model_validate(r)
+        except ValueError:
+            continue
+        items.append(item.model_copy(update={"image_available": state.get_scan(item.scan_id) is not None}))
+        if len(items) >= limit:
+            break
+    return items
+
+
+def _scout_and_store(img: images.ProcessedImage, extra_assumption: Optional[str] = None, kind: ScanKind = "image"):
     tracker = CostTracker()
     try:
         base = scout.run(img.png_bytes, "image/png", tracker)
@@ -72,6 +105,7 @@ def _scout_and_store(img: images.ProcessedImage, extra_assumption: Optional[str]
     scan_id = uuid.uuid4().hex
     state.put_scan(state.ScanRecord(scan_id=scan_id, png_bytes=img.png_bytes, width=img.width,
                                     height=img.height, base_map=base, cost_summary=cost))
+    _log_scan(scan_id, kind, base, img)
     return scan_id, base, cost
 
 
@@ -83,7 +117,8 @@ def battle_scout_video(chunks: Iterable[bytes], content_length: Optional[int] = 
     except images.ImageError as exc:
         raise ApiError(exc.status, exc.message)
     scan_id, base, cost = _scout_and_store(
-        vr.image, f"Read from the sharpest video frame at {vr.frame_t_s:.1f}s; buildings outside that frame are not included")
+        vr.image, f"Read from the sharpest video frame at {vr.frame_t_s:.1f}s; buildings outside that frame are not included",
+        kind="video")
     return VideoScoutResponse(scan_id=scan_id, base_map=base, image_width=vr.image.width,
                               image_height=vr.image.height, cost=cost, frame_t_s=vr.frame_t_s,
                               duration_s=vr.duration_s, frames_sampled=vr.frames_sampled,

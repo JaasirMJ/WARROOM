@@ -15,7 +15,9 @@ Mock mode proves the plumbing. Live use needs four things only you can supply.
 
 ## 2. Battle (real enemy layout)
 1. Battle page -> pick the battle mode (war, CWL, farming, ranked...).
-2. Enter your army (or Intel -> "Get player levels" with your tag to read levels from the official API).
+2. Open **Fill from Clash of Clans (player tag)** above the army form and press **Fill army**: Town Hall, heroes,
+   hero equipment and unit levels come from the official API. Then add your troop and spell counts (the API does
+   not know your army composition).
 3. Upload your own screenshot, or a short screen recording of the scout (the sharpest frame is used).
 4. Check the markers. Fix wrong ones (edits become manual/confirmed). If the dashed grid diamond does not sit on
    the village edges, press "Re-calibrate grid" and click the top, right, bottom and left corners.
@@ -29,7 +31,9 @@ Mock mode proves the plumbing. Live use needs four things only you can supply.
    counts cite it (R12.3).
 
 ## 3. Village (real upgrade state)
-1. Intel -> "Current war" / "CWL state" with your clan tag for war windows (API), or type them in hours.
+1. Open **Fill from Clash of Clans (player and clan tag)** and press **Fill village**: Town Hall, heroes, the war
+   window, CWL battle days and an ongoing Raid Weekend are filled (hours from now). Untick heroes that are upgrading.
+   Intel -> **War roster** shows the enemy line-up and copies real attacks into War score.
 2. Village page: builders (busy hours), lab, Pet House, Blacksmith, heroes (upgrading hours), candidates with
    cost/resource/duration (and target level), resources with storage caps and income per hour, magic items,
    rules (hold hero for war, no hero upgrade in CWL, max builders on walls).
