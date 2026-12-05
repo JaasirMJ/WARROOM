@@ -135,17 +135,20 @@ class Drop(BaseModel):
     action: Literal["tap", "hold", "drag", "cc_icon", "siege_icon", "hero_icon"] = "tap"
     at: Point
     to: Optional[Point] = None             # end of a drag line
+    at_time: Optional[str] = Field(default=None, pattern=TIME_RE)   # exact elapsed "m:ss" (voice coach, R4.1)
 
 
 class SpellCast(BaseModel):
     spell: str = Field(min_length=1)
     at: Point
     trigger: str = ""
+    at_time: Optional[str] = Field(default=None, pattern=TIME_RE)   # exact elapsed "m:ss" (voice coach, R4.1)
 
 
 class AbilityCall(BaseModel):
     hero: str = Field(min_length=1)
     trigger: str = ""
+    at_time: Optional[str] = Field(default=None, pattern=TIME_RE)   # exact elapsed "m:ss" (voice coach, R4.1)
 
 
 class Phase(BaseModel):

@@ -125,6 +125,17 @@ with sync_playwright() as p:
     check("F-02 overlay stays aligned after resize (within 2% of the image)", abs(before[0] - after[0]) < 0.02 and abs(before[1] - after[1]) < 0.02,
           f"{before} -> {after}")
 
+    # D-45 voice battle coach: commands on the game's countdown, exact times from the plan
+    coach = page.get_by_label("Voice battle coach")
+    first = coach.locator(".coach-item").first.inner_text()
+    check("D-45 voice coach lists timed commands on the 3:00 countdown",
+          coach.locator(".coach-item").count() >= 5 and first.startswith("3:00"), first.replace("\n", " ")[:80])
+    check("D-45 spells are placed by name", "near Inferno Tower" in coach.inner_text())
+    coach.get_by_role("button", name="▶ Start voice coach").click()
+    check_ui("D-45 coach clock runs and names the next command",
+             lambda: expect(coach.locator(".coach-next")).to_contain_text("next at", timeout=5000))
+    coach.get_by_role("button", name="■ Stop coach").click()
+
     # UC-B8 Ask box highlights matches; UC-B18 callout view steps through the plan
     page.get_by_label("Ask about this base").fill("Where is the air defense?")
     page.get_by_role("button", name="Ask", exact=True).click()

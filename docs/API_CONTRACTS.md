@@ -51,3 +51,9 @@ CoC errors: 503 no token or Supercell rate limit / maintenance; 403 token IP not
 
 New override actions: `approve_plan`, `edit_drop` ({phase, drop, at}), `edit_grid` ({grid}); `/overrides/log` also accepts `toggle_rule`.
 `AnalyzeRequest.mode` selects the battle mode. `FinalReport` adds verifier, objections, critic_score, rounds_used, stop_reason, hard_failures, human_decision.
+
+## Exact action times (D-45)
+
+`Drop`, `SpellCast` and `AbilityCall` in `AttackPlan.phases[]` accept an optional `at_time` (elapsed "m:ss").
+When present it must lie inside its phase's `start`-`end` and inside the battle timer, or the Verifier fails
+R4.1. The frontend voice coach converts it to the game's countdown (elapsed 0:20 = clock 2:40).

@@ -93,6 +93,13 @@ def verify(base: BaseMap, army: ArmyInput, plan: AttackPlan, army_result: Valida
     for lc in plan.live_calls:
         if not 0 <= seconds(lc.at) <= timer:
             t_errs.append(f"live call at {lc.at} is outside the battle timer")
+    for ph in plan.phases:      # exact action times (voice coach) must sit inside their phase window
+        a, b = seconds(ph.start), seconds(ph.end)
+        timed = ([(f"{d.unit} drop", d.at_time) for d in ph.drops] + [(f"{c.spell} spell", c.at_time) for c in ph.spells]
+                 + [(f"{x.hero} ability", x.at_time) for x in ph.abilities])
+        for what, t in timed:
+            if t is not None and not a <= seconds(t) <= b:
+                t_errs.append(f"{what} at {t} is outside phase '{ph.name}' {ph.start}-{ph.end}")
     add("R4.1", "Phase and live-call times within the battle timer", t_errs)
     if not plan.phases:
         checks.append(VerifierCheck(rule_id="R10.1-c", title="Plan has timed phases", status="fail",

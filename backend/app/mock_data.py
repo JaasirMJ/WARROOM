@@ -99,11 +99,21 @@ def _tactician(ctx: dict) -> dict:
         for m in range(n):
             t = targets[(k + m) % len(targets)] if targets else {"x": 0.5, "y": 0.5, "id": "core"}
             spell_casts.append({"spell": sp, "at": {"x": t["x"], "y": t["y"]}, "trigger": f"when the main group reaches {t['id']}"})
+    def stamp(items: list[dict], start: int, end: int) -> list[dict]:
+        """Exact elapsed times, evenly spaced inside the phase window (simulated timing for the voice coach)."""
+        step = (end - start) / max(1, len(items))
+        return [{**it, "at_time": f"{int(start + k * step) // 60}:{int(start + k * step) % 60:02d}"}
+                for k, it in enumerate(items)]
+
+    funnel_drops = stamp(funnel_drops, 0, 15)
+    main_push = stamp(main_drops + cc_drops, 20, 50)
+    spell_casts = stamp(spell_casts, 40, 85)
+    hero_drops = stamp(hero_drops, 60, 75)
+    abilities = stamp([{"hero": h, "trigger": "hero HP below 50%"} for h in heroes], 90, 110)
     phases = [
         {"name": "funnel", "start": "0:00", "end": "0:20", "drops": funnel_drops, "spells": [], "abilities": []},
-        {"name": "main_push", "start": "0:20", "end": "1:30", "drops": main_drops + cc_drops, "spells": spell_casts, "abilities": []},
-        {"name": "hero_dive", "start": "1:00", "end": "2:00", "drops": hero_drops,
-         "spells": [], "abilities": [{"hero": h, "trigger": "hero HP below 50%"} for h in heroes]},
+        {"name": "main_push", "start": "0:20", "end": "1:30", "drops": main_push, "spells": spell_casts, "abilities": []},
+        {"name": "hero_dive", "start": "1:00", "end": "2:00", "drops": hero_drops, "spells": [], "abilities": abilities},
         {"name": "cleanup", "start": "2:00", "end": "3:00", "drops": [], "spells": [], "abilities": []},
     ]
     live_calls = [{"at": "1:30", "metric": "destruction", "op": "lt", "value": 50,

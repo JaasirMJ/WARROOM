@@ -420,11 +420,14 @@ export interface Drop {
   action: string;
   at: Point;
   to?: Point | null;
+  /** Exact elapsed "m:ss" for the voice coach (verified inside the phase, R4.1). */
+  at_time?: string | null;
 }
 export interface SpellCast {
   spell: string;
   at: Point;
   trigger: string;
+  at_time?: string | null;
 }
 export interface Phase {
   name: string;
@@ -432,7 +435,7 @@ export interface Phase {
   end: string;
   drops: Drop[];
   spells: SpellCast[];
-  abilities: { hero: string; trigger: string }[];
+  abilities: { hero: string; trigger: string; at_time?: string | null }[];
 }
 export interface LiveCall {
   at: string;

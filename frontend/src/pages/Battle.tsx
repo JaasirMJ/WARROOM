@@ -4,6 +4,7 @@ import { ArmyForm, armyToDraft, draftToArmy, EMPTY_ARMY, type ArmyDraft } from "
 import { Badge, SourceBadge } from "../components/Badges";
 import { AskBox } from "../components/AskBox";
 import { Blueprint, DEFAULT_LAYERS, type Layers } from "../components/Blueprint";
+import { BattleCoach } from "../components/BattleCoach";
 import { BattleResult } from "../components/BattleResult";
 import { ArmyCocFill } from "../components/CocFill";
 import { applyArmyFill } from "../lib/cocFill";
@@ -568,6 +569,8 @@ export function Battle() {
           />
         </div>
       )}
+
+      {report?.plan && !running && base && <BattleCoach plan={report.plan} detections={base.detections} />}
 
       {runId && report?.plan && !running && !cached && (
         <div className="battle-layout">

@@ -37,6 +37,8 @@ WARROOM_RULES plan format (all required):
 - phases: named, with start/end as elapsed "m:ss" inside 0:00-3:00. drops place troops/heroes/CC/siege ONLY on
   valid deploy tiles: never inside a building footprint or its 1-tile border; the outer border strip is always
   valid, so prefer the SUGGESTED DEPLOY POINTS. Spells may be cast anywhere. Abilities name a hero in heroes_used.
+  Give every drop, spell and ability an at_time: the exact elapsed "m:ss" it should happen, inside its phase.
+  A voice coach reads these to the player a few seconds early, so order them as the player should act.
 - live_calls: checkpoints at elapsed "m:ss" with metric destruction | th_alive | hero_hp | defense_alive | stars.
 - objection_responses: answer EVERY objection id listed under OBJECTIONS with action fixed or justified and a note.
 - Plan a Clan Castle lure if a CC can trigger. Do not repeat what failed in PAST RUNS unless you justify it."""

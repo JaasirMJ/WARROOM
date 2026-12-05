@@ -4,6 +4,7 @@ import { DEMO_STEPS, type DemoContext } from "../lib/demoScript";
 import { friendlyError } from "../lib/polling";
 import type { Profile } from "../lib/profile";
 import { useSession } from "../lib/session";
+import { speak, stopSpeaking } from "../lib/speech";
 import { api } from "../services/api";
 import type { DemoKit } from "../types/api";
 
@@ -13,7 +14,7 @@ interface AutopilotState {
   phase: Phase;
   step: number;
   error: string | null;
-  start: (speed: number) => void;
+  start: (speed: number, voice: boolean) => void;
 }
 
 const Ctx = createContext<AutopilotState | null>(null);
@@ -67,6 +68,7 @@ export function AutopilotProvider({ children }: { children: ReactNode }) {
   const [step, setStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const ctl = useRef<PilotControl>({ paused: false, stopped: false, speed: 1 });
+  const voiceOn = useRef(true);
   const cursorRef = useRef<HTMLDivElement | null>(null);
   const ctxRef = useRef<DemoContext | null>(null);
 
@@ -77,9 +79,12 @@ export function AutopilotProvider({ children }: { children: ReactNode }) {
     try {
       for (let i = from; i < DEMO_STEPS.length; i++) {
         setStep(i);
+        if (voiceOn.current)
+          speak(`Step ${i + 1}. ${DEMO_STEPS[i].title}. ${DEMO_STEPS[i].caption}`, { interrupt: true });
         await DEMO_STEPS[i].run(pilot, ctxRef.current!);
       }
       setPhase("done");
+      if (voiceOn.current) speak("Demo complete. Every stage ran on the live app and backend.", { interrupt: true });
     } catch (e) {
       if (e instanceof AutopilotStopped) {
         setPhase("idle");
@@ -93,8 +98,9 @@ export function AutopilotProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const start = useCallback(
-    (speed: number) => {
+    (speed: number, voice: boolean) => {
       ctl.current = { paused: false, stopped: false, speed };
+      voiceOn.current = voice;
       setPhase("running");
       setStep(0);
       void (async () => {
@@ -120,11 +126,16 @@ export function AutopilotProvider({ children }: { children: ReactNode }) {
 
   const togglePause = () => {
     ctl.current.paused = !ctl.current.paused;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      if (ctl.current.paused) window.speechSynthesis.pause();
+      else window.speechSynthesis.resume();
+    }
     setPhase(ctl.current.paused ? "paused" : "running");
   };
   const stop = () => {
     ctl.current.stopped = true;
     ctl.current.paused = false;
+    stopSpeaking();
     setPhase("idle");
   };
   const retry = () => {

@@ -300,3 +300,16 @@ def test_scan_history_is_persisted_without_images_newest_first():
     state.reset()                                   # simulate a backend restart (in-memory scans are gone)
     after = service.scan_history()
     assert after[0].scan_id == b.scan_id and not after[0].image_available
+
+
+def test_r4_1_exact_action_times_must_sit_inside_their_phase():
+    """Voice coach timing: every drop, spell and ability at_time is inside its phase window, or the Verifier fails."""
+    _, r = _analyze()
+    timed = [x.at_time for ph in r.plan.phases for x in [*ph.drops, *ph.spells, *ph.abilities]]
+    assert timed and all(t is not None for t in timed)                  # the mock plan times every action
+    assert not [c for c in r.verifier.checks if c.rule_id == "R4.1" and c.status == "fail"]
+    ph = r.plan.phases[0]
+    late = ph.drops[0].model_copy(update={"at_time": "2:59"})
+    bad = r.plan.model_copy(update={"phases": [ph.model_copy(update={"drops": [late, *ph.drops[1:]]}), *r.plan.phases[1:]]})
+    rep = _verify(bad)
+    assert any(c.rule_id == "R4.1" and "outside phase 'funnel'" in c.detail for c in rep.failures)

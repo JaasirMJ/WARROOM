@@ -3,6 +3,7 @@
  * fields and buttons a player uses, with real backend calls, real loading states and real results.
  */
 import { byLabel, byText, type Pilot } from "./autopilot";
+import { canSpeak } from "./speech";
 import type { DemoKit } from "../types/api";
 
 export type Criterion =
@@ -184,6 +185,25 @@ export const DEMO_STEPS: DemoStep[] = [
       await p.sleep(2500);
       const pause = byText("button", "Pause");
       if (pause) await p.click(pause);
+    },
+  },
+  {
+    id: "coach",
+    title: "Voice battle coach",
+    criterion: "Battle & Scouting Intelligence",
+    caption:
+      "Voice coach: started with the 3:00 battle clock, it says every drop, spell and ability three seconds before it is due.",
+    run: async (p) => {
+      // let the narration finish so the coach's own voice is heard on time
+      await p
+        .waitFor(() => !canSpeak() || !window.speechSynthesis.speaking, "the narration to finish", 20000)
+        .catch(() => null);
+      const coach = await p.waitFor(() => q<HTMLElement>('[aria-label="Voice battle coach"]'), "the voice coach");
+      await p.moveTo(coach);
+      await p.clickWhenReady(button("▶ Start voice coach"), "Start voice coach");
+      await p.waitFor(() => q(".coach-done"), "the first coach command", 20000);
+      await p.sleep(9000);
+      await p.clickWhenReady(button("■ Stop coach"), "Stop coach");
     },
   },
   {
